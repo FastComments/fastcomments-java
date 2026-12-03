@@ -14,10 +14,10 @@
 package com.fastcomments.model;
 
 import com.fastcomments.model.APIError;
+import com.fastcomments.model.APIHashTag;
 import com.fastcomments.model.APIStatus;
 import com.fastcomments.model.CreateHashTagResponse;
 import com.fastcomments.model.CustomConfigParameters;
-import com.fastcomments.model.TenantHashTag;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;

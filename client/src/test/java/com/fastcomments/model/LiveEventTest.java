@@ -13,11 +13,11 @@
 
 package com.fastcomments.model;
 
+import com.fastcomments.model.CommentPollUpdate;
 import com.fastcomments.model.CommentUserBadgeInfo;
 import com.fastcomments.model.FeedPost;
 import com.fastcomments.model.LiveEventExtraInfo;
 import com.fastcomments.model.LiveEventType;
-import com.fastcomments.model.PickCommentPollOptionsOrTotalVotesOrClosesAt;
 import com.fastcomments.model.PubSubComment;
 import com.fastcomments.model.PubSubVote;
 import com.fastcomments.model.UserNotification;

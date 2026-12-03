@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.UserBadgeProgress;
+import com.fastcomments.model.APIUserBadgeProgress;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * APIGetUserBadgeProgressListResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class APIGetUserBadgeProgressListResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class APIGetUserBadgeProgressListResponse {
   public static final String SERIALIZED_NAME_USER_BADGE_PROGRESSES = "userBadgeProgresses";
   @SerializedName(SERIALIZED_NAME_USER_BADGE_PROGRESSES)
   @javax.annotation.Nonnull
-  private List<UserBadgeProgress> userBadgeProgresses = new ArrayList<>();
+  private List<APIUserBadgeProgress> userBadgeProgresses = new ArrayList<>();
 
   public APIGetUserBadgeProgressListResponse() {
   }
@@ -86,12 +87,12 @@ public class APIGetUserBadgeProgressListResponse {
   }
 
 
-  public APIGetUserBadgeProgressListResponse userBadgeProgresses(@javax.annotation.Nonnull List<UserBadgeProgress> userBadgeProgresses) {
+  public APIGetUserBadgeProgressListResponse userBadgeProgresses(@javax.annotation.Nonnull List<APIUserBadgeProgress> userBadgeProgresses) {
     this.userBadgeProgresses = userBadgeProgresses;
     return this;
   }
 
-  public APIGetUserBadgeProgressListResponse addUserBadgeProgressesItem(UserBadgeProgress userBadgeProgressesItem) {
+  public APIGetUserBadgeProgressListResponse addUserBadgeProgressesItem(APIUserBadgeProgress userBadgeProgressesItem) {
     if (this.userBadgeProgresses == null) {
       this.userBadgeProgresses = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class APIGetUserBadgeProgressListResponse {
    * @return userBadgeProgresses
    */
   @javax.annotation.Nonnull
-  public List<UserBadgeProgress> getUserBadgeProgresses() {
+  public List<APIUserBadgeProgress> getUserBadgeProgresses() {
     return userBadgeProgresses;
   }
 
-  public void setUserBadgeProgresses(@javax.annotation.Nonnull List<UserBadgeProgress> userBadgeProgresses) {
+  public void setUserBadgeProgresses(@javax.annotation.Nonnull List<APIUserBadgeProgress> userBadgeProgresses) {
     this.userBadgeProgresses = userBadgeProgresses;
   }
 
@@ -237,7 +238,7 @@ public class APIGetUserBadgeProgressListResponse {
         JsonArray jsonArrayuserBadgeProgresses = jsonObj.getAsJsonArray("userBadgeProgresses");
         // validate the required field `userBadgeProgresses` (array)
         for (int i = 0; i < jsonArrayuserBadgeProgresses.size(); i++) {
-          UserBadgeProgress.validateJsonElement(jsonArrayuserBadgeProgresses.get(i));
+          APIUserBadgeProgress.validateJsonElement(jsonArrayuserBadgeProgresses.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class APIGetUserBadgeProgressListResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

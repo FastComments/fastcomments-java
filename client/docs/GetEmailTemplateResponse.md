@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**emailTemplate** | [**CustomEmailTemplate**](CustomEmailTemplate.md) |  |  |
+|**emailTemplate** | [**APICustomEmailTemplate**](APICustomEmailTemplate.md) |  |  |
 
 
 

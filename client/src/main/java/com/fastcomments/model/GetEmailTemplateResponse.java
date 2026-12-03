@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.APICustomEmailTemplate;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.CustomEmailTemplate;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetEmailTemplateResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetEmailTemplateResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -60,7 +61,7 @@ public class GetEmailTemplateResponse {
   public static final String SERIALIZED_NAME_EMAIL_TEMPLATE = "emailTemplate";
   @SerializedName(SERIALIZED_NAME_EMAIL_TEMPLATE)
   @javax.annotation.Nonnull
-  private CustomEmailTemplate emailTemplate;
+  private APICustomEmailTemplate emailTemplate;
 
   public GetEmailTemplateResponse() {
   }
@@ -84,7 +85,7 @@ public class GetEmailTemplateResponse {
   }
 
 
-  public GetEmailTemplateResponse emailTemplate(@javax.annotation.Nonnull CustomEmailTemplate emailTemplate) {
+  public GetEmailTemplateResponse emailTemplate(@javax.annotation.Nonnull APICustomEmailTemplate emailTemplate) {
     this.emailTemplate = emailTemplate;
     return this;
   }
@@ -94,11 +95,11 @@ public class GetEmailTemplateResponse {
    * @return emailTemplate
    */
   @javax.annotation.Nonnull
-  public CustomEmailTemplate getEmailTemplate() {
+  public APICustomEmailTemplate getEmailTemplate() {
     return emailTemplate;
   }
 
-  public void setEmailTemplate(@javax.annotation.Nonnull CustomEmailTemplate emailTemplate) {
+  public void setEmailTemplate(@javax.annotation.Nonnull APICustomEmailTemplate emailTemplate) {
     this.emailTemplate = emailTemplate;
   }
 
@@ -221,7 +222,7 @@ public class GetEmailTemplateResponse {
       // validate the required field `status`
       APIStatus.validateJsonElement(jsonObj.get("status"));
       // validate the required field `emailTemplate`
-      CustomEmailTemplate.validateJsonElement(jsonObj.get("emailTemplate"));
+      APICustomEmailTemplate.validateJsonElement(jsonObj.get("emailTemplate"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -253,7 +254,9 @@ public class GetEmailTemplateResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

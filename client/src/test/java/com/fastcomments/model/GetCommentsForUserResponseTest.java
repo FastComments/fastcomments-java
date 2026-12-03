@@ -13,6 +13,9 @@
 
 package com.fastcomments.model;
 
+import com.fastcomments.model.CustomConfigParameters;
+import com.fastcomments.model.PublicCommentWithPage;
+import com.fastcomments.model.UserSessionInfo;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -22,7 +25,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -38,6 +40,118 @@ public class GetCommentsForUserResponseTest {
     @Test
     public void testGetCommentsForUserResponse() {
         // TODO: test GetCommentsForUserResponse
+    }
+
+    /**
+     * Test the property 'status'
+     */
+    @Test
+    public void statusTest() {
+        // TODO: test status
+    }
+
+    /**
+     * Test the property 'code'
+     */
+    @Test
+    public void codeTest() {
+        // TODO: test code
+    }
+
+    /**
+     * Test the property 'reason'
+     */
+    @Test
+    public void reasonTest() {
+        // TODO: test reason
+    }
+
+    /**
+     * Test the property 'comments'
+     */
+    @Test
+    public void commentsTest() {
+        // TODO: test comments
+    }
+
+    /**
+     * Test the property 'user'
+     */
+    @Test
+    public void userTest() {
+        // TODO: test user
+    }
+
+    /**
+     * Test the property 'includesPastPages'
+     */
+    @Test
+    public void includesPastPagesTest() {
+        // TODO: test includesPastPages
+    }
+
+    /**
+     * Test the property 'isDemo'
+     */
+    @Test
+    public void isDemoTest() {
+        // TODO: test isDemo
+    }
+
+    /**
+     * Test the property 'customConfig'
+     */
+    @Test
+    public void customConfigTest() {
+        // TODO: test customConfig
+    }
+
+    /**
+     * Test the property 'commentCount'
+     */
+    @Test
+    public void commentCountTest() {
+        // TODO: test commentCount
+    }
+
+    /**
+     * Test the property 'isWhiteLabeled'
+     */
+    @Test
+    public void isWhiteLabeledTest() {
+        // TODO: test isWhiteLabeled
+    }
+
+    /**
+     * Test the property 'isSiteAdmin'
+     */
+    @Test
+    public void isSiteAdminTest() {
+        // TODO: test isSiteAdmin
+    }
+
+    /**
+     * Test the property 'isProd'
+     */
+    @Test
+    public void isProdTest() {
+        // TODO: test isProd
+    }
+
+    /**
+     * Test the property 'isCrawler'
+     */
+    @Test
+    public void isCrawlerTest() {
+        // TODO: test isCrawler
+    }
+
+    /**
+     * Test the property 'hasMore'
+     */
+    @Test
+    public void hasMoreTest() {
+        // TODO: test hasMore
     }
 
     /**

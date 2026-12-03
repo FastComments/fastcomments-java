@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.UserNotification;
+import com.fastcomments.model.APIUserNotification;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetNotificationsResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetNotificationsResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class GetNotificationsResponse {
   public static final String SERIALIZED_NAME_NOTIFICATIONS = "notifications";
   @SerializedName(SERIALIZED_NAME_NOTIFICATIONS)
   @javax.annotation.Nonnull
-  private List<UserNotification> notifications = new ArrayList<>();
+  private List<APIUserNotification> notifications = new ArrayList<>();
 
   public GetNotificationsResponse() {
   }
@@ -86,12 +87,12 @@ public class GetNotificationsResponse {
   }
 
 
-  public GetNotificationsResponse notifications(@javax.annotation.Nonnull List<UserNotification> notifications) {
+  public GetNotificationsResponse notifications(@javax.annotation.Nonnull List<APIUserNotification> notifications) {
     this.notifications = notifications;
     return this;
   }
 
-  public GetNotificationsResponse addNotificationsItem(UserNotification notificationsItem) {
+  public GetNotificationsResponse addNotificationsItem(APIUserNotification notificationsItem) {
     if (this.notifications == null) {
       this.notifications = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class GetNotificationsResponse {
    * @return notifications
    */
   @javax.annotation.Nonnull
-  public List<UserNotification> getNotifications() {
+  public List<APIUserNotification> getNotifications() {
     return notifications;
   }
 
-  public void setNotifications(@javax.annotation.Nonnull List<UserNotification> notifications) {
+  public void setNotifications(@javax.annotation.Nonnull List<APIUserNotification> notifications) {
     this.notifications = notifications;
   }
 
@@ -237,7 +238,7 @@ public class GetNotificationsResponse {
         JsonArray jsonArraynotifications = jsonObj.getAsJsonArray("notifications");
         // validate the required field `notifications` (array)
         for (int i = 0; i < jsonArraynotifications.size(); i++) {
-          UserNotification.validateJsonElement(jsonArraynotifications.get(i));
+          APIUserNotification.validateJsonElement(jsonArraynotifications.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class GetNotificationsResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

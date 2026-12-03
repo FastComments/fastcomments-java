@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**data** | [**UserNotificationCount**](UserNotificationCount.md) |  |  |
+|**data** | [**APIUserNotificationCount**](APIUserNotificationCount.md) |  |  |
 
 
 

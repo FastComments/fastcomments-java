@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**hashTag** | [**TenantHashTag**](TenantHashTag.md) |  |  [optional] |
+|**hashTag** | [**APIHashTag**](APIHashTag.md) |  |  [optional] |
 |**reason** | **String** |  |  [optional] |
 |**code** | **String** |  |  [optional] |
 |**secondaryCode** | **String** |  |  [optional] |

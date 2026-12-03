@@ -2,8 +2,8 @@ lazy val root = (project in file(".")).
   settings(
     organization := "com.fastcomments",
     name := "client",
-    version := "3.1.2",
-    scalaVersion := "2.11.12",
+    version := "4.0.0",
+    scalaVersion := "2.13.6",
     scalacOptions ++= Seq("-feature"),
     compile / javacOptions ++= Seq("-Xlint:deprecation"),
     Compile / packageDoc / publishArtifact := false,

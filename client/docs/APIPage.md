@@ -12,7 +12,7 @@
 |**rootCommentCount** | **Long** |  |  |
 |**commentCount** | **Long** |  |  |
 |**createdAt** | **OffsetDateTime** |  |  |
-|**title** | **String** |  |  |
+|**title** | **String** |  |  [optional] |
 |**url** | **String** |  |  [optional] |
 |**urlId** | **String** |  |  |
 |**id** | **String** |  |  |

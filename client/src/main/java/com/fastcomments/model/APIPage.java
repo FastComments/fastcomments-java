@@ -32,6 +32,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -51,7 +52,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * APIPage
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class APIPage {
   public static final String SERIALIZED_NAME_IS_CLOSED = "isClosed";
   @SerializedName(SERIALIZED_NAME_IS_CLOSED)
@@ -80,7 +81,7 @@ public class APIPage {
 
   public static final String SERIALIZED_NAME_TITLE = "title";
   @SerializedName(SERIALIZED_NAME_TITLE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String title;
 
   public static final String SERIALIZED_NAME_URL = "url";
@@ -204,7 +205,7 @@ public class APIPage {
   }
 
 
-  public APIPage title(@javax.annotation.Nonnull String title) {
+  public APIPage title(@javax.annotation.Nullable String title) {
     this.title = title;
     return this;
   }
@@ -213,12 +214,12 @@ public class APIPage {
    * Get title
    * @return title
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getTitle() {
     return title;
   }
 
-  public void setTitle(@javax.annotation.Nonnull String title) {
+  public void setTitle(@javax.annotation.Nullable String title) {
     this.title = title;
   }
 
@@ -386,7 +387,7 @@ public class APIPage {
     openapiFields = new HashSet<String>(Arrays.asList("isClosed", "accessibleByGroupIds", "rootCommentCount", "commentCount", "createdAt", "title", "url", "urlId", "id"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("rootCommentCount", "commentCount", "createdAt", "title", "urlId", "id"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("rootCommentCount", "commentCount", "createdAt", "urlId", "id"));
   }
 
   /**
@@ -413,7 +414,7 @@ public class APIPage {
       if (jsonObj.get("accessibleByGroupIds") != null && !jsonObj.get("accessibleByGroupIds").isJsonNull() && !jsonObj.get("accessibleByGroupIds").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `accessibleByGroupIds` to be an array in the JSON string but got `%s`", jsonObj.get("accessibleByGroupIds").toString()));
       }
-      if (!jsonObj.get("title").isJsonPrimitive()) {
+      if ((jsonObj.get("title") != null && !jsonObj.get("title").isJsonNull()) && !jsonObj.get("title").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("title").toString()));
       }
       if ((jsonObj.get("url") != null && !jsonObj.get("url").isJsonNull()) && !jsonObj.get("url").isJsonPrimitive()) {
@@ -456,7 +457,9 @@ public class APIPage {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

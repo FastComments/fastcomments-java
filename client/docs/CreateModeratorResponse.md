@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**moderator** | [**Moderator**](Moderator.md) |  |  |
+|**moderator** | [**APIModerator**](APIModerator.md) |  |  |
 
 
 

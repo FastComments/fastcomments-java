@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**feedPosts** | [**List&lt;FeedPost&gt;**](FeedPost.md) |  |  |
+|**feedPosts** | [**List&lt;APIFeedPost&gt;**](APIFeedPost.md) |  |  |
 
 
 

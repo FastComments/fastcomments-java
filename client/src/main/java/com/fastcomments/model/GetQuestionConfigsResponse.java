@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.APIQuestionConfig;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.QuestionConfig;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetQuestionConfigsResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetQuestionConfigsResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class GetQuestionConfigsResponse {
   public static final String SERIALIZED_NAME_QUESTION_CONFIGS = "questionConfigs";
   @SerializedName(SERIALIZED_NAME_QUESTION_CONFIGS)
   @javax.annotation.Nonnull
-  private List<QuestionConfig> questionConfigs = new ArrayList<>();
+  private List<APIQuestionConfig> questionConfigs = new ArrayList<>();
 
   public GetQuestionConfigsResponse() {
   }
@@ -86,12 +87,12 @@ public class GetQuestionConfigsResponse {
   }
 
 
-  public GetQuestionConfigsResponse questionConfigs(@javax.annotation.Nonnull List<QuestionConfig> questionConfigs) {
+  public GetQuestionConfigsResponse questionConfigs(@javax.annotation.Nonnull List<APIQuestionConfig> questionConfigs) {
     this.questionConfigs = questionConfigs;
     return this;
   }
 
-  public GetQuestionConfigsResponse addQuestionConfigsItem(QuestionConfig questionConfigsItem) {
+  public GetQuestionConfigsResponse addQuestionConfigsItem(APIQuestionConfig questionConfigsItem) {
     if (this.questionConfigs == null) {
       this.questionConfigs = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class GetQuestionConfigsResponse {
    * @return questionConfigs
    */
   @javax.annotation.Nonnull
-  public List<QuestionConfig> getQuestionConfigs() {
+  public List<APIQuestionConfig> getQuestionConfigs() {
     return questionConfigs;
   }
 
-  public void setQuestionConfigs(@javax.annotation.Nonnull List<QuestionConfig> questionConfigs) {
+  public void setQuestionConfigs(@javax.annotation.Nonnull List<APIQuestionConfig> questionConfigs) {
     this.questionConfigs = questionConfigs;
   }
 
@@ -237,7 +238,7 @@ public class GetQuestionConfigsResponse {
         JsonArray jsonArrayquestionConfigs = jsonObj.getAsJsonArray("questionConfigs");
         // validate the required field `questionConfigs` (array)
         for (int i = 0; i < jsonArrayquestionConfigs.size(); i++) {
-          QuestionConfig.validateJsonElement(jsonArrayquestionConfigs.get(i));
+          APIQuestionConfig.validateJsonElement(jsonArrayquestionConfigs.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class GetQuestionConfigsResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

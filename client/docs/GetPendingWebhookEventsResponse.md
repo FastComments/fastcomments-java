@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**pendingWebhookEvents** | [**List&lt;PendingCommentToSyncOutbound&gt;**](PendingCommentToSyncOutbound.md) |  |  |
+|**pendingWebhookEvents** | [**List&lt;APIPendingWebhookEvent&gt;**](APIPendingWebhookEvent.md) |  |  |
 
 
 

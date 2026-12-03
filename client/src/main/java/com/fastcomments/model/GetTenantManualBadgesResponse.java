@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.TenantBadge;
+import com.fastcomments.model.ModerationTenantBadge;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,12 +53,12 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetTenantManualBadgesResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetTenantManualBadgesResponse {
   public static final String SERIALIZED_NAME_BADGES = "badges";
   @SerializedName(SERIALIZED_NAME_BADGES)
   @javax.annotation.Nonnull
-  private List<TenantBadge> badges = new ArrayList<>();
+  private List<ModerationTenantBadge> badges = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -67,12 +68,12 @@ public class GetTenantManualBadgesResponse {
   public GetTenantManualBadgesResponse() {
   }
 
-  public GetTenantManualBadgesResponse badges(@javax.annotation.Nonnull List<TenantBadge> badges) {
+  public GetTenantManualBadgesResponse badges(@javax.annotation.Nonnull List<ModerationTenantBadge> badges) {
     this.badges = badges;
     return this;
   }
 
-  public GetTenantManualBadgesResponse addBadgesItem(TenantBadge badgesItem) {
+  public GetTenantManualBadgesResponse addBadgesItem(ModerationTenantBadge badgesItem) {
     if (this.badges == null) {
       this.badges = new ArrayList<>();
     }
@@ -85,11 +86,11 @@ public class GetTenantManualBadgesResponse {
    * @return badges
    */
   @javax.annotation.Nonnull
-  public List<TenantBadge> getBadges() {
+  public List<ModerationTenantBadge> getBadges() {
     return badges;
   }
 
-  public void setBadges(@javax.annotation.Nonnull List<TenantBadge> badges) {
+  public void setBadges(@javax.annotation.Nonnull List<ModerationTenantBadge> badges) {
     this.badges = badges;
   }
 
@@ -235,7 +236,7 @@ public class GetTenantManualBadgesResponse {
         JsonArray jsonArraybadges = jsonObj.getAsJsonArray("badges");
         // validate the required field `badges` (array)
         for (int i = 0; i < jsonArraybadges.size(); i++) {
-          TenantBadge.validateJsonElement(jsonArraybadges.get(i));
+          ModerationTenantBadge.validateJsonElement(jsonArraybadges.get(i));
         }
       }
       // validate the required field `status`
@@ -271,7 +272,9 @@ public class GetTenantManualBadgesResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

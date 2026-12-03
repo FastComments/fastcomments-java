@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**notifications** | [**List&lt;UserNotification&gt;**](UserNotification.md) |  |  |
+|**notifications** | [**List&lt;APIUserNotification&gt;**](APIUserNotification.md) |  |  |
 
 
 

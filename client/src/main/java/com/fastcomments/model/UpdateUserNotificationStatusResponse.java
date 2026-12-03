@@ -60,7 +60,7 @@ import com.google.gson.JsonParseException;
 
 import com.fastcomments.invoker.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class UpdateUserNotificationStatusResponse extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(UpdateUserNotificationStatusResponse.class.getName());
 

@@ -13,8 +13,8 @@
 
 package com.fastcomments.model;
 
+import com.fastcomments.model.APIHashTag;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.TenantHashTag;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;

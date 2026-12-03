@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.CreateQuestionConfigBodyCustomOptionsInner;
 import com.fastcomments.model.QuestionCondition;
-import com.fastcomments.model.QuestionConfigCustomOptionsInner;
 import com.fastcomments.model.SubQuestionCondition;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -34,6 +34,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -53,7 +54,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * UpdateQuestionConfigBody
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class UpdateQuestionConfigBody {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -108,7 +109,7 @@ public class UpdateQuestionConfigBody {
   public static final String SERIALIZED_NAME_CUSTOM_OPTIONS = "customOptions";
   @SerializedName(SERIALIZED_NAME_CUSTOM_OPTIONS)
   @javax.annotation.Nullable
-  private List<QuestionConfigCustomOptionsInner> customOptions = new ArrayList<>();
+  private List<CreateQuestionConfigBodyCustomOptionsInner> customOptions = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_SUB_QUESTION_IDS = "subQuestionIds";
   @SerializedName(SERIALIZED_NAME_SUB_QUESTION_IDS)
@@ -333,12 +334,12 @@ public class UpdateQuestionConfigBody {
   }
 
 
-  public UpdateQuestionConfigBody customOptions(@javax.annotation.Nullable List<QuestionConfigCustomOptionsInner> customOptions) {
+  public UpdateQuestionConfigBody customOptions(@javax.annotation.Nullable List<CreateQuestionConfigBodyCustomOptionsInner> customOptions) {
     this.customOptions = customOptions;
     return this;
   }
 
-  public UpdateQuestionConfigBody addCustomOptionsItem(QuestionConfigCustomOptionsInner customOptionsItem) {
+  public UpdateQuestionConfigBody addCustomOptionsItem(CreateQuestionConfigBodyCustomOptionsInner customOptionsItem) {
     if (this.customOptions == null) {
       this.customOptions = new ArrayList<>();
     }
@@ -351,11 +352,11 @@ public class UpdateQuestionConfigBody {
    * @return customOptions
    */
   @javax.annotation.Nullable
-  public List<QuestionConfigCustomOptionsInner> getCustomOptions() {
+  public List<CreateQuestionConfigBodyCustomOptionsInner> getCustomOptions() {
     return customOptions;
   }
 
-  public void setCustomOptions(@javax.annotation.Nullable List<QuestionConfigCustomOptionsInner> customOptions) {
+  public void setCustomOptions(@javax.annotation.Nullable List<CreateQuestionConfigBodyCustomOptionsInner> customOptions) {
     this.customOptions = customOptions;
   }
 
@@ -656,7 +657,7 @@ public class UpdateQuestionConfigBody {
 
           // validate the optional field `customOptions` (array)
           for (int i = 0; i < jsonArraycustomOptions.size(); i++) {
-            QuestionConfigCustomOptionsInner.validateJsonElement(jsonArraycustomOptions.get(i));
+            CreateQuestionConfigBodyCustomOptionsInner.validateJsonElement(jsonArraycustomOptions.get(i));
           };
         }
       }
@@ -716,7 +717,9 @@ public class UpdateQuestionConfigBody {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

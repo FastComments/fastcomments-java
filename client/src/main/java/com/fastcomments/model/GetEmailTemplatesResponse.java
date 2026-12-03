@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.APICustomEmailTemplate;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.CustomEmailTemplate;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetEmailTemplatesResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetEmailTemplatesResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class GetEmailTemplatesResponse {
   public static final String SERIALIZED_NAME_EMAIL_TEMPLATES = "emailTemplates";
   @SerializedName(SERIALIZED_NAME_EMAIL_TEMPLATES)
   @javax.annotation.Nonnull
-  private List<CustomEmailTemplate> emailTemplates = new ArrayList<>();
+  private List<APICustomEmailTemplate> emailTemplates = new ArrayList<>();
 
   public GetEmailTemplatesResponse() {
   }
@@ -86,12 +87,12 @@ public class GetEmailTemplatesResponse {
   }
 
 
-  public GetEmailTemplatesResponse emailTemplates(@javax.annotation.Nonnull List<CustomEmailTemplate> emailTemplates) {
+  public GetEmailTemplatesResponse emailTemplates(@javax.annotation.Nonnull List<APICustomEmailTemplate> emailTemplates) {
     this.emailTemplates = emailTemplates;
     return this;
   }
 
-  public GetEmailTemplatesResponse addEmailTemplatesItem(CustomEmailTemplate emailTemplatesItem) {
+  public GetEmailTemplatesResponse addEmailTemplatesItem(APICustomEmailTemplate emailTemplatesItem) {
     if (this.emailTemplates == null) {
       this.emailTemplates = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class GetEmailTemplatesResponse {
    * @return emailTemplates
    */
   @javax.annotation.Nonnull
-  public List<CustomEmailTemplate> getEmailTemplates() {
+  public List<APICustomEmailTemplate> getEmailTemplates() {
     return emailTemplates;
   }
 
-  public void setEmailTemplates(@javax.annotation.Nonnull List<CustomEmailTemplate> emailTemplates) {
+  public void setEmailTemplates(@javax.annotation.Nonnull List<APICustomEmailTemplate> emailTemplates) {
     this.emailTemplates = emailTemplates;
   }
 
@@ -237,7 +238,7 @@ public class GetEmailTemplatesResponse {
         JsonArray jsonArrayemailTemplates = jsonObj.getAsJsonArray("emailTemplates");
         // validate the required field `emailTemplates` (array)
         for (int i = 0; i < jsonArrayemailTemplates.size(); i++) {
-          CustomEmailTemplate.validateJsonElement(jsonArrayemailTemplates.get(i));
+          APICustomEmailTemplate.validateJsonElement(jsonArrayemailTemplates.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class GetEmailTemplatesResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

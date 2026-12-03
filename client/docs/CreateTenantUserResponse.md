@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**tenantUser** | [**User**](User.md) |  |  |
+|**tenantUser** | [**APITenantUser**](APITenantUser.md) |  |  |
 
 
 

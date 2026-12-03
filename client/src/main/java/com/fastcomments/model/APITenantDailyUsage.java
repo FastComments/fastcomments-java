@@ -30,6 +30,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -49,7 +50,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * APITenantDailyUsage
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class APITenantDailyUsage {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -58,7 +59,7 @@ public class APITenantDailyUsage {
 
   public static final String SERIALIZED_NAME_TENANT_ID = "tenantId";
   @SerializedName(SERIALIZED_NAME_TENANT_ID)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String tenantId;
 
   public static final String SERIALIZED_NAME_YEAR_NUMBER = "yearNumber";
@@ -78,52 +79,52 @@ public class APITenantDailyUsage {
 
   public static final String SERIALIZED_NAME_COMMENT_FETCH_COUNT = "commentFetchCount";
   @SerializedName(SERIALIZED_NAME_COMMENT_FETCH_COUNT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double commentFetchCount;
 
   public static final String SERIALIZED_NAME_COMMENT_CREATE_COUNT = "commentCreateCount";
   @SerializedName(SERIALIZED_NAME_COMMENT_CREATE_COUNT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double commentCreateCount;
 
   public static final String SERIALIZED_NAME_CONVERSATION_CREATE_COUNT = "conversationCreateCount";
   @SerializedName(SERIALIZED_NAME_CONVERSATION_CREATE_COUNT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double conversationCreateCount;
 
   public static final String SERIALIZED_NAME_VOTE_COUNT = "voteCount";
   @SerializedName(SERIALIZED_NAME_VOTE_COUNT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double voteCount;
 
   public static final String SERIALIZED_NAME_ACCOUNT_CREATED_COUNT = "accountCreatedCount";
   @SerializedName(SERIALIZED_NAME_ACCOUNT_CREATED_COUNT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double accountCreatedCount;
 
   public static final String SERIALIZED_NAME_USER_MENTION_SEARCH = "userMentionSearch";
   @SerializedName(SERIALIZED_NAME_USER_MENTION_SEARCH)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double userMentionSearch;
 
   public static final String SERIALIZED_NAME_HASH_TAG_SEARCH = "hashTagSearch";
   @SerializedName(SERIALIZED_NAME_HASH_TAG_SEARCH)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double hashTagSearch;
 
   public static final String SERIALIZED_NAME_GIF_SEARCH_TRENDING = "gifSearchTrending";
   @SerializedName(SERIALIZED_NAME_GIF_SEARCH_TRENDING)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double gifSearchTrending;
 
   public static final String SERIALIZED_NAME_GIF_SEARCH = "gifSearch";
   @SerializedName(SERIALIZED_NAME_GIF_SEARCH)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double gifSearch;
 
   public static final String SERIALIZED_NAME_API_CREDITS_USED = "apiCreditsUsed";
   @SerializedName(SERIALIZED_NAME_API_CREDITS_USED)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double apiCreditsUsed;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
@@ -133,17 +134,17 @@ public class APITenantDailyUsage {
 
   public static final String SERIALIZED_NAME_BILLED = "billed";
   @SerializedName(SERIALIZED_NAME_BILLED)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Boolean billed;
 
   public static final String SERIALIZED_NAME_IGNORED = "ignored";
   @SerializedName(SERIALIZED_NAME_IGNORED)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Boolean ignored;
 
   public static final String SERIALIZED_NAME_API_ERROR_COUNT = "apiErrorCount";
   @SerializedName(SERIALIZED_NAME_API_ERROR_COUNT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double apiErrorCount;
 
   public APITenantDailyUsage() {
@@ -168,7 +169,7 @@ public class APITenantDailyUsage {
   }
 
 
-  public APITenantDailyUsage tenantId(@javax.annotation.Nonnull String tenantId) {
+  public APITenantDailyUsage tenantId(@javax.annotation.Nullable String tenantId) {
     this.tenantId = tenantId;
     return this;
   }
@@ -177,12 +178,12 @@ public class APITenantDailyUsage {
    * Get tenantId
    * @return tenantId
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getTenantId() {
     return tenantId;
   }
 
-  public void setTenantId(@javax.annotation.Nonnull String tenantId) {
+  public void setTenantId(@javax.annotation.Nullable String tenantId) {
     this.tenantId = tenantId;
   }
 
@@ -244,7 +245,7 @@ public class APITenantDailyUsage {
   }
 
 
-  public APITenantDailyUsage commentFetchCount(@javax.annotation.Nonnull Double commentFetchCount) {
+  public APITenantDailyUsage commentFetchCount(@javax.annotation.Nullable Double commentFetchCount) {
     this.commentFetchCount = commentFetchCount;
     return this;
   }
@@ -253,17 +254,17 @@ public class APITenantDailyUsage {
    * Get commentFetchCount
    * @return commentFetchCount
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getCommentFetchCount() {
     return commentFetchCount;
   }
 
-  public void setCommentFetchCount(@javax.annotation.Nonnull Double commentFetchCount) {
+  public void setCommentFetchCount(@javax.annotation.Nullable Double commentFetchCount) {
     this.commentFetchCount = commentFetchCount;
   }
 
 
-  public APITenantDailyUsage commentCreateCount(@javax.annotation.Nonnull Double commentCreateCount) {
+  public APITenantDailyUsage commentCreateCount(@javax.annotation.Nullable Double commentCreateCount) {
     this.commentCreateCount = commentCreateCount;
     return this;
   }
@@ -272,17 +273,17 @@ public class APITenantDailyUsage {
    * Get commentCreateCount
    * @return commentCreateCount
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getCommentCreateCount() {
     return commentCreateCount;
   }
 
-  public void setCommentCreateCount(@javax.annotation.Nonnull Double commentCreateCount) {
+  public void setCommentCreateCount(@javax.annotation.Nullable Double commentCreateCount) {
     this.commentCreateCount = commentCreateCount;
   }
 
 
-  public APITenantDailyUsage conversationCreateCount(@javax.annotation.Nonnull Double conversationCreateCount) {
+  public APITenantDailyUsage conversationCreateCount(@javax.annotation.Nullable Double conversationCreateCount) {
     this.conversationCreateCount = conversationCreateCount;
     return this;
   }
@@ -291,17 +292,17 @@ public class APITenantDailyUsage {
    * Get conversationCreateCount
    * @return conversationCreateCount
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getConversationCreateCount() {
     return conversationCreateCount;
   }
 
-  public void setConversationCreateCount(@javax.annotation.Nonnull Double conversationCreateCount) {
+  public void setConversationCreateCount(@javax.annotation.Nullable Double conversationCreateCount) {
     this.conversationCreateCount = conversationCreateCount;
   }
 
 
-  public APITenantDailyUsage voteCount(@javax.annotation.Nonnull Double voteCount) {
+  public APITenantDailyUsage voteCount(@javax.annotation.Nullable Double voteCount) {
     this.voteCount = voteCount;
     return this;
   }
@@ -310,17 +311,17 @@ public class APITenantDailyUsage {
    * Get voteCount
    * @return voteCount
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getVoteCount() {
     return voteCount;
   }
 
-  public void setVoteCount(@javax.annotation.Nonnull Double voteCount) {
+  public void setVoteCount(@javax.annotation.Nullable Double voteCount) {
     this.voteCount = voteCount;
   }
 
 
-  public APITenantDailyUsage accountCreatedCount(@javax.annotation.Nonnull Double accountCreatedCount) {
+  public APITenantDailyUsage accountCreatedCount(@javax.annotation.Nullable Double accountCreatedCount) {
     this.accountCreatedCount = accountCreatedCount;
     return this;
   }
@@ -329,17 +330,17 @@ public class APITenantDailyUsage {
    * Get accountCreatedCount
    * @return accountCreatedCount
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getAccountCreatedCount() {
     return accountCreatedCount;
   }
 
-  public void setAccountCreatedCount(@javax.annotation.Nonnull Double accountCreatedCount) {
+  public void setAccountCreatedCount(@javax.annotation.Nullable Double accountCreatedCount) {
     this.accountCreatedCount = accountCreatedCount;
   }
 
 
-  public APITenantDailyUsage userMentionSearch(@javax.annotation.Nonnull Double userMentionSearch) {
+  public APITenantDailyUsage userMentionSearch(@javax.annotation.Nullable Double userMentionSearch) {
     this.userMentionSearch = userMentionSearch;
     return this;
   }
@@ -348,17 +349,17 @@ public class APITenantDailyUsage {
    * Get userMentionSearch
    * @return userMentionSearch
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getUserMentionSearch() {
     return userMentionSearch;
   }
 
-  public void setUserMentionSearch(@javax.annotation.Nonnull Double userMentionSearch) {
+  public void setUserMentionSearch(@javax.annotation.Nullable Double userMentionSearch) {
     this.userMentionSearch = userMentionSearch;
   }
 
 
-  public APITenantDailyUsage hashTagSearch(@javax.annotation.Nonnull Double hashTagSearch) {
+  public APITenantDailyUsage hashTagSearch(@javax.annotation.Nullable Double hashTagSearch) {
     this.hashTagSearch = hashTagSearch;
     return this;
   }
@@ -367,17 +368,17 @@ public class APITenantDailyUsage {
    * Get hashTagSearch
    * @return hashTagSearch
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getHashTagSearch() {
     return hashTagSearch;
   }
 
-  public void setHashTagSearch(@javax.annotation.Nonnull Double hashTagSearch) {
+  public void setHashTagSearch(@javax.annotation.Nullable Double hashTagSearch) {
     this.hashTagSearch = hashTagSearch;
   }
 
 
-  public APITenantDailyUsage gifSearchTrending(@javax.annotation.Nonnull Double gifSearchTrending) {
+  public APITenantDailyUsage gifSearchTrending(@javax.annotation.Nullable Double gifSearchTrending) {
     this.gifSearchTrending = gifSearchTrending;
     return this;
   }
@@ -386,17 +387,17 @@ public class APITenantDailyUsage {
    * Get gifSearchTrending
    * @return gifSearchTrending
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getGifSearchTrending() {
     return gifSearchTrending;
   }
 
-  public void setGifSearchTrending(@javax.annotation.Nonnull Double gifSearchTrending) {
+  public void setGifSearchTrending(@javax.annotation.Nullable Double gifSearchTrending) {
     this.gifSearchTrending = gifSearchTrending;
   }
 
 
-  public APITenantDailyUsage gifSearch(@javax.annotation.Nonnull Double gifSearch) {
+  public APITenantDailyUsage gifSearch(@javax.annotation.Nullable Double gifSearch) {
     this.gifSearch = gifSearch;
     return this;
   }
@@ -405,17 +406,17 @@ public class APITenantDailyUsage {
    * Get gifSearch
    * @return gifSearch
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getGifSearch() {
     return gifSearch;
   }
 
-  public void setGifSearch(@javax.annotation.Nonnull Double gifSearch) {
+  public void setGifSearch(@javax.annotation.Nullable Double gifSearch) {
     this.gifSearch = gifSearch;
   }
 
 
-  public APITenantDailyUsage apiCreditsUsed(@javax.annotation.Nonnull Double apiCreditsUsed) {
+  public APITenantDailyUsage apiCreditsUsed(@javax.annotation.Nullable Double apiCreditsUsed) {
     this.apiCreditsUsed = apiCreditsUsed;
     return this;
   }
@@ -424,12 +425,12 @@ public class APITenantDailyUsage {
    * Get apiCreditsUsed
    * @return apiCreditsUsed
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getApiCreditsUsed() {
     return apiCreditsUsed;
   }
 
-  public void setApiCreditsUsed(@javax.annotation.Nonnull Double apiCreditsUsed) {
+  public void setApiCreditsUsed(@javax.annotation.Nullable Double apiCreditsUsed) {
     this.apiCreditsUsed = apiCreditsUsed;
   }
 
@@ -453,7 +454,7 @@ public class APITenantDailyUsage {
   }
 
 
-  public APITenantDailyUsage billed(@javax.annotation.Nonnull Boolean billed) {
+  public APITenantDailyUsage billed(@javax.annotation.Nullable Boolean billed) {
     this.billed = billed;
     return this;
   }
@@ -462,17 +463,17 @@ public class APITenantDailyUsage {
    * Get billed
    * @return billed
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Boolean getBilled() {
     return billed;
   }
 
-  public void setBilled(@javax.annotation.Nonnull Boolean billed) {
+  public void setBilled(@javax.annotation.Nullable Boolean billed) {
     this.billed = billed;
   }
 
 
-  public APITenantDailyUsage ignored(@javax.annotation.Nonnull Boolean ignored) {
+  public APITenantDailyUsage ignored(@javax.annotation.Nullable Boolean ignored) {
     this.ignored = ignored;
     return this;
   }
@@ -481,17 +482,17 @@ public class APITenantDailyUsage {
    * Get ignored
    * @return ignored
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Boolean getIgnored() {
     return ignored;
   }
 
-  public void setIgnored(@javax.annotation.Nonnull Boolean ignored) {
+  public void setIgnored(@javax.annotation.Nullable Boolean ignored) {
     this.ignored = ignored;
   }
 
 
-  public APITenantDailyUsage apiErrorCount(@javax.annotation.Nonnull Double apiErrorCount) {
+  public APITenantDailyUsage apiErrorCount(@javax.annotation.Nullable Double apiErrorCount) {
     this.apiErrorCount = apiErrorCount;
     return this;
   }
@@ -500,12 +501,12 @@ public class APITenantDailyUsage {
    * Get apiErrorCount
    * @return apiErrorCount
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getApiErrorCount() {
     return apiErrorCount;
   }
 
-  public void setApiErrorCount(@javax.annotation.Nonnull Double apiErrorCount) {
+  public void setApiErrorCount(@javax.annotation.Nullable Double apiErrorCount) {
     this.apiErrorCount = apiErrorCount;
   }
 
@@ -636,7 +637,7 @@ public class APITenantDailyUsage {
     openapiFields = new HashSet<String>(Arrays.asList("id", "tenantId", "yearNumber", "monthNumber", "dayNumber", "commentFetchCount", "commentCreateCount", "conversationCreateCount", "voteCount", "accountCreatedCount", "userMentionSearch", "hashTagSearch", "gifSearchTrending", "gifSearch", "apiCreditsUsed", "createdAt", "billed", "ignored", "apiErrorCount"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "tenantId", "yearNumber", "monthNumber", "dayNumber", "commentFetchCount", "commentCreateCount", "conversationCreateCount", "voteCount", "accountCreatedCount", "userMentionSearch", "hashTagSearch", "gifSearchTrending", "gifSearch", "apiCreditsUsed", "createdAt", "billed", "ignored", "apiErrorCount"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "yearNumber", "monthNumber", "dayNumber", "createdAt"));
   }
 
   /**
@@ -662,7 +663,7 @@ public class APITenantDailyUsage {
       if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
-      if (!jsonObj.get("tenantId").isJsonPrimitive()) {
+      if ((jsonObj.get("tenantId") != null && !jsonObj.get("tenantId").isJsonNull()) && !jsonObj.get("tenantId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tenantId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tenantId").toString()));
       }
   }
@@ -696,7 +697,9 @@ public class APITenantDailyUsage {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

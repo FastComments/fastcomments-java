@@ -9,16 +9,16 @@
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  |
 |**username** | **String** |  |  |
-|**websiteUrl** | **String** |  |  |
-|**email** | **String** |  |  |
-|**signUpDate** | **Long** |  |  |
-|**createdFromUrlId** | **String** |  |  |
-|**loginCount** | **Integer** |  |  |
-|**avatarSrc** | **String** |  |  |
-|**optedInNotifications** | **Boolean** |  |  |
-|**optedInSubscriptionNotifications** | **Boolean** |  |  |
-|**displayLabel** | **String** |  |  |
-|**displayName** | **String** |  |  |
+|**websiteUrl** | **String** |  |  [optional] |
+|**email** | **String** |  |  [optional] |
+|**signUpDate** | **Long** |  |  [optional] |
+|**createdFromUrlId** | **String** |  |  [optional] |
+|**loginCount** | **Integer** |  |  [optional] |
+|**avatarSrc** | **String** |  |  [optional] |
+|**optedInNotifications** | **Boolean** |  |  [optional] |
+|**optedInSubscriptionNotifications** | **Boolean** |  |  [optional] |
+|**displayLabel** | **String** |  |  [optional] |
+|**displayName** | **String** |  |  [optional] |
 |**isAccountOwner** | **Boolean** |  |  [optional] |
 |**isAdminAdmin** | **Boolean** |  |  [optional] |
 |**isCommentModeratorAdmin** | **Boolean** |  |  [optional] |

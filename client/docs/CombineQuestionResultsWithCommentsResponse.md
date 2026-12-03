@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**data** | [**FindCommentsByRangeResponse**](FindCommentsByRangeResponse.md) |  |  |
+|**data** | [**APIQuestionResultsWithComments**](APIQuestionResultsWithComments.md) |  |  |
 
 
 

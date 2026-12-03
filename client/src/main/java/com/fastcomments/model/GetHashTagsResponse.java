@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.APIHashTag;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.TenantHashTag;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetHashTagsResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetHashTagsResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class GetHashTagsResponse {
   public static final String SERIALIZED_NAME_HASH_TAGS = "hashTags";
   @SerializedName(SERIALIZED_NAME_HASH_TAGS)
   @javax.annotation.Nonnull
-  private List<TenantHashTag> hashTags = new ArrayList<>();
+  private List<APIHashTag> hashTags = new ArrayList<>();
 
   public GetHashTagsResponse() {
   }
@@ -86,12 +87,12 @@ public class GetHashTagsResponse {
   }
 
 
-  public GetHashTagsResponse hashTags(@javax.annotation.Nonnull List<TenantHashTag> hashTags) {
+  public GetHashTagsResponse hashTags(@javax.annotation.Nonnull List<APIHashTag> hashTags) {
     this.hashTags = hashTags;
     return this;
   }
 
-  public GetHashTagsResponse addHashTagsItem(TenantHashTag hashTagsItem) {
+  public GetHashTagsResponse addHashTagsItem(APIHashTag hashTagsItem) {
     if (this.hashTags == null) {
       this.hashTags = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class GetHashTagsResponse {
    * @return hashTags
    */
   @javax.annotation.Nonnull
-  public List<TenantHashTag> getHashTags() {
+  public List<APIHashTag> getHashTags() {
     return hashTags;
   }
 
-  public void setHashTags(@javax.annotation.Nonnull List<TenantHashTag> hashTags) {
+  public void setHashTags(@javax.annotation.Nonnull List<APIHashTag> hashTags) {
     this.hashTags = hashTags;
   }
 
@@ -237,7 +238,7 @@ public class GetHashTagsResponse {
         JsonArray jsonArrayhashTags = jsonObj.getAsJsonArray("hashTags");
         // validate the required field `hashTags` (array)
         for (int i = 0; i < jsonArrayhashTags.size(); i++) {
-          TenantHashTag.validateJsonElement(jsonArrayhashTags.get(i));
+          APIHashTag.validateJsonElement(jsonArrayhashTags.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class GetHashTagsResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

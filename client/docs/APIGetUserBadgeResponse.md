@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**userBadge** | [**UserBadge**](UserBadge.md) |  |  |
+|**userBadge** | [**APIUserBadge**](APIUserBadge.md) |  |  |
 
 
 

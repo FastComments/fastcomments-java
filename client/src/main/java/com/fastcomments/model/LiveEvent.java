@@ -14,11 +14,11 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.CommentPollUpdate;
 import com.fastcomments.model.CommentUserBadgeInfo;
 import com.fastcomments.model.FeedPost;
 import com.fastcomments.model.LiveEventExtraInfo;
 import com.fastcomments.model.LiveEventType;
-import com.fastcomments.model.PickCommentPollOptionsOrTotalVotesOrClosesAt;
 import com.fastcomments.model.PubSubComment;
 import com.fastcomments.model.PubSubVote;
 import com.fastcomments.model.UserNotification;
@@ -41,6 +41,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -60,7 +61,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * LiveEvent
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class LiveEvent {
   public static final String SERIALIZED_NAME_TYPE = "type";
   @SerializedName(SERIALIZED_NAME_TYPE)
@@ -120,7 +121,7 @@ public class LiveEvent {
   public static final String SERIALIZED_NAME_POLL = "poll";
   @SerializedName(SERIALIZED_NAME_POLL)
   @javax.annotation.Nullable
-  private PickCommentPollOptionsOrTotalVotesOrClosesAt poll;
+  private CommentPollUpdate poll;
 
   public static final String SERIALIZED_NAME_EXTRA_INFO = "extraInfo";
   @SerializedName(SERIALIZED_NAME_EXTRA_INFO)
@@ -377,7 +378,7 @@ public class LiveEvent {
   }
 
 
-  public LiveEvent poll(@javax.annotation.Nullable PickCommentPollOptionsOrTotalVotesOrClosesAt poll) {
+  public LiveEvent poll(@javax.annotation.Nullable CommentPollUpdate poll) {
     this.poll = poll;
     return this;
   }
@@ -387,11 +388,11 @@ public class LiveEvent {
    * @return poll
    */
   @javax.annotation.Nullable
-  public PickCommentPollOptionsOrTotalVotesOrClosesAt getPoll() {
+  public CommentPollUpdate getPoll() {
     return poll;
   }
 
-  public void setPoll(@javax.annotation.Nullable PickCommentPollOptionsOrTotalVotesOrClosesAt poll) {
+  public void setPoll(@javax.annotation.Nullable CommentPollUpdate poll) {
     this.poll = poll;
   }
 
@@ -745,7 +746,7 @@ public class LiveEvent {
       }
       // validate the optional field `poll`
       if (jsonObj.get("poll") != null && !jsonObj.get("poll").isJsonNull()) {
-        PickCommentPollOptionsOrTotalVotesOrClosesAt.validateJsonElement(jsonObj.get("poll"));
+        CommentPollUpdate.validateJsonElement(jsonObj.get("poll"));
       }
       // validate the optional field `extraInfo`
       if (jsonObj.get("extraInfo") != null && !jsonObj.get("extraInfo").isJsonNull()) {
@@ -790,7 +791,9 @@ public class LiveEvent {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

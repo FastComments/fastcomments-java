@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.UserNotificationCount;
+import com.fastcomments.model.APIUserNotificationCount;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetCachedNotificationCountResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetCachedNotificationCountResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -60,7 +61,7 @@ public class GetCachedNotificationCountResponse {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
   @javax.annotation.Nonnull
-  private UserNotificationCount data;
+  private APIUserNotificationCount data;
 
   public GetCachedNotificationCountResponse() {
   }
@@ -84,7 +85,7 @@ public class GetCachedNotificationCountResponse {
   }
 
 
-  public GetCachedNotificationCountResponse data(@javax.annotation.Nonnull UserNotificationCount data) {
+  public GetCachedNotificationCountResponse data(@javax.annotation.Nonnull APIUserNotificationCount data) {
     this.data = data;
     return this;
   }
@@ -94,11 +95,11 @@ public class GetCachedNotificationCountResponse {
    * @return data
    */
   @javax.annotation.Nonnull
-  public UserNotificationCount getData() {
+  public APIUserNotificationCount getData() {
     return data;
   }
 
-  public void setData(@javax.annotation.Nonnull UserNotificationCount data) {
+  public void setData(@javax.annotation.Nonnull APIUserNotificationCount data) {
     this.data = data;
   }
 
@@ -221,7 +222,7 @@ public class GetCachedNotificationCountResponse {
       // validate the required field `status`
       APIStatus.validateJsonElement(jsonObj.get("status"));
       // validate the required field `data`
-      UserNotificationCount.validateJsonElement(jsonObj.get("data"));
+      APIUserNotificationCount.validateJsonElement(jsonObj.get("data"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -253,7 +254,9 @@ public class GetCachedNotificationCountResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * APISSOUser
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class APISSOUser {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -64,52 +65,52 @@ public class APISSOUser {
 
   public static final String SERIALIZED_NAME_WEBSITE_URL = "websiteUrl";
   @SerializedName(SERIALIZED_NAME_WEBSITE_URL)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String websiteUrl;
 
   public static final String SERIALIZED_NAME_EMAIL = "email";
   @SerializedName(SERIALIZED_NAME_EMAIL)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String email;
 
   public static final String SERIALIZED_NAME_SIGN_UP_DATE = "signUpDate";
   @SerializedName(SERIALIZED_NAME_SIGN_UP_DATE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Long signUpDate;
 
   public static final String SERIALIZED_NAME_CREATED_FROM_URL_ID = "createdFromUrlId";
   @SerializedName(SERIALIZED_NAME_CREATED_FROM_URL_ID)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String createdFromUrlId;
 
   public static final String SERIALIZED_NAME_LOGIN_COUNT = "loginCount";
   @SerializedName(SERIALIZED_NAME_LOGIN_COUNT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Integer loginCount;
 
   public static final String SERIALIZED_NAME_AVATAR_SRC = "avatarSrc";
   @SerializedName(SERIALIZED_NAME_AVATAR_SRC)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String avatarSrc;
 
   public static final String SERIALIZED_NAME_OPTED_IN_NOTIFICATIONS = "optedInNotifications";
   @SerializedName(SERIALIZED_NAME_OPTED_IN_NOTIFICATIONS)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Boolean optedInNotifications;
 
   public static final String SERIALIZED_NAME_OPTED_IN_SUBSCRIPTION_NOTIFICATIONS = "optedInSubscriptionNotifications";
   @SerializedName(SERIALIZED_NAME_OPTED_IN_SUBSCRIPTION_NOTIFICATIONS)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Boolean optedInSubscriptionNotifications;
 
   public static final String SERIALIZED_NAME_DISPLAY_LABEL = "displayLabel";
   @SerializedName(SERIALIZED_NAME_DISPLAY_LABEL)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String displayLabel;
 
   public static final String SERIALIZED_NAME_DISPLAY_NAME = "displayName";
   @SerializedName(SERIALIZED_NAME_DISPLAY_NAME)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String displayName;
 
   public static final String SERIALIZED_NAME_IS_ACCOUNT_OWNER = "isAccountOwner";
@@ -150,7 +151,7 @@ public class APISSOUser {
   public static final String SERIALIZED_NAME_GROUP_IDS = "groupIds";
   @SerializedName(SERIALIZED_NAME_GROUP_IDS)
   @javax.annotation.Nullable
-  private List<String> groupIds = new ArrayList<>();
+  private List<String> groupIds;
 
   public APISSOUser() {
   }
@@ -193,7 +194,7 @@ public class APISSOUser {
   }
 
 
-  public APISSOUser websiteUrl(@javax.annotation.Nonnull String websiteUrl) {
+  public APISSOUser websiteUrl(@javax.annotation.Nullable String websiteUrl) {
     this.websiteUrl = websiteUrl;
     return this;
   }
@@ -202,17 +203,17 @@ public class APISSOUser {
    * Get websiteUrl
    * @return websiteUrl
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getWebsiteUrl() {
     return websiteUrl;
   }
 
-  public void setWebsiteUrl(@javax.annotation.Nonnull String websiteUrl) {
+  public void setWebsiteUrl(@javax.annotation.Nullable String websiteUrl) {
     this.websiteUrl = websiteUrl;
   }
 
 
-  public APISSOUser email(@javax.annotation.Nonnull String email) {
+  public APISSOUser email(@javax.annotation.Nullable String email) {
     this.email = email;
     return this;
   }
@@ -221,17 +222,17 @@ public class APISSOUser {
    * Get email
    * @return email
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getEmail() {
     return email;
   }
 
-  public void setEmail(@javax.annotation.Nonnull String email) {
+  public void setEmail(@javax.annotation.Nullable String email) {
     this.email = email;
   }
 
 
-  public APISSOUser signUpDate(@javax.annotation.Nonnull Long signUpDate) {
+  public APISSOUser signUpDate(@javax.annotation.Nullable Long signUpDate) {
     this.signUpDate = signUpDate;
     return this;
   }
@@ -240,17 +241,17 @@ public class APISSOUser {
    * Get signUpDate
    * @return signUpDate
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Long getSignUpDate() {
     return signUpDate;
   }
 
-  public void setSignUpDate(@javax.annotation.Nonnull Long signUpDate) {
+  public void setSignUpDate(@javax.annotation.Nullable Long signUpDate) {
     this.signUpDate = signUpDate;
   }
 
 
-  public APISSOUser createdFromUrlId(@javax.annotation.Nonnull String createdFromUrlId) {
+  public APISSOUser createdFromUrlId(@javax.annotation.Nullable String createdFromUrlId) {
     this.createdFromUrlId = createdFromUrlId;
     return this;
   }
@@ -259,17 +260,17 @@ public class APISSOUser {
    * Get createdFromUrlId
    * @return createdFromUrlId
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getCreatedFromUrlId() {
     return createdFromUrlId;
   }
 
-  public void setCreatedFromUrlId(@javax.annotation.Nonnull String createdFromUrlId) {
+  public void setCreatedFromUrlId(@javax.annotation.Nullable String createdFromUrlId) {
     this.createdFromUrlId = createdFromUrlId;
   }
 
 
-  public APISSOUser loginCount(@javax.annotation.Nonnull Integer loginCount) {
+  public APISSOUser loginCount(@javax.annotation.Nullable Integer loginCount) {
     this.loginCount = loginCount;
     return this;
   }
@@ -278,17 +279,17 @@ public class APISSOUser {
    * Get loginCount
    * @return loginCount
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Integer getLoginCount() {
     return loginCount;
   }
 
-  public void setLoginCount(@javax.annotation.Nonnull Integer loginCount) {
+  public void setLoginCount(@javax.annotation.Nullable Integer loginCount) {
     this.loginCount = loginCount;
   }
 
 
-  public APISSOUser avatarSrc(@javax.annotation.Nonnull String avatarSrc) {
+  public APISSOUser avatarSrc(@javax.annotation.Nullable String avatarSrc) {
     this.avatarSrc = avatarSrc;
     return this;
   }
@@ -297,17 +298,17 @@ public class APISSOUser {
    * Get avatarSrc
    * @return avatarSrc
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getAvatarSrc() {
     return avatarSrc;
   }
 
-  public void setAvatarSrc(@javax.annotation.Nonnull String avatarSrc) {
+  public void setAvatarSrc(@javax.annotation.Nullable String avatarSrc) {
     this.avatarSrc = avatarSrc;
   }
 
 
-  public APISSOUser optedInNotifications(@javax.annotation.Nonnull Boolean optedInNotifications) {
+  public APISSOUser optedInNotifications(@javax.annotation.Nullable Boolean optedInNotifications) {
     this.optedInNotifications = optedInNotifications;
     return this;
   }
@@ -316,17 +317,17 @@ public class APISSOUser {
    * Get optedInNotifications
    * @return optedInNotifications
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Boolean getOptedInNotifications() {
     return optedInNotifications;
   }
 
-  public void setOptedInNotifications(@javax.annotation.Nonnull Boolean optedInNotifications) {
+  public void setOptedInNotifications(@javax.annotation.Nullable Boolean optedInNotifications) {
     this.optedInNotifications = optedInNotifications;
   }
 
 
-  public APISSOUser optedInSubscriptionNotifications(@javax.annotation.Nonnull Boolean optedInSubscriptionNotifications) {
+  public APISSOUser optedInSubscriptionNotifications(@javax.annotation.Nullable Boolean optedInSubscriptionNotifications) {
     this.optedInSubscriptionNotifications = optedInSubscriptionNotifications;
     return this;
   }
@@ -335,17 +336,17 @@ public class APISSOUser {
    * Get optedInSubscriptionNotifications
    * @return optedInSubscriptionNotifications
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Boolean getOptedInSubscriptionNotifications() {
     return optedInSubscriptionNotifications;
   }
 
-  public void setOptedInSubscriptionNotifications(@javax.annotation.Nonnull Boolean optedInSubscriptionNotifications) {
+  public void setOptedInSubscriptionNotifications(@javax.annotation.Nullable Boolean optedInSubscriptionNotifications) {
     this.optedInSubscriptionNotifications = optedInSubscriptionNotifications;
   }
 
 
-  public APISSOUser displayLabel(@javax.annotation.Nonnull String displayLabel) {
+  public APISSOUser displayLabel(@javax.annotation.Nullable String displayLabel) {
     this.displayLabel = displayLabel;
     return this;
   }
@@ -354,17 +355,17 @@ public class APISSOUser {
    * Get displayLabel
    * @return displayLabel
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getDisplayLabel() {
     return displayLabel;
   }
 
-  public void setDisplayLabel(@javax.annotation.Nonnull String displayLabel) {
+  public void setDisplayLabel(@javax.annotation.Nullable String displayLabel) {
     this.displayLabel = displayLabel;
   }
 
 
-  public APISSOUser displayName(@javax.annotation.Nonnull String displayName) {
+  public APISSOUser displayName(@javax.annotation.Nullable String displayName) {
     this.displayName = displayName;
     return this;
   }
@@ -373,12 +374,12 @@ public class APISSOUser {
    * Get displayName
    * @return displayName
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getDisplayName() {
     return displayName;
   }
 
-  public void setDisplayName(@javax.annotation.Nonnull String displayName) {
+  public void setDisplayName(@javax.annotation.Nullable String displayName) {
     this.displayName = displayName;
   }
 
@@ -671,7 +672,7 @@ public class APISSOUser {
     openapiFields = new HashSet<String>(Arrays.asList("id", "username", "websiteUrl", "email", "signUpDate", "createdFromUrlId", "loginCount", "avatarSrc", "optedInNotifications", "optedInSubscriptionNotifications", "displayLabel", "displayName", "isAccountOwner", "isAdminAdmin", "isCommentModeratorAdmin", "isProfileActivityPrivate", "isProfileCommentsPrivate", "isProfileDMDisabled", "hasBlockedUsers", "groupIds"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "username", "websiteUrl", "email", "signUpDate", "createdFromUrlId", "loginCount", "avatarSrc", "optedInNotifications", "optedInSubscriptionNotifications", "displayLabel", "displayName"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "username"));
   }
 
   /**
@@ -700,22 +701,22 @@ public class APISSOUser {
       if (!jsonObj.get("username").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `username` to be a primitive type in the JSON string but got `%s`", jsonObj.get("username").toString()));
       }
-      if (!jsonObj.get("websiteUrl").isJsonPrimitive()) {
+      if ((jsonObj.get("websiteUrl") != null && !jsonObj.get("websiteUrl").isJsonNull()) && !jsonObj.get("websiteUrl").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `websiteUrl` to be a primitive type in the JSON string but got `%s`", jsonObj.get("websiteUrl").toString()));
       }
-      if (!jsonObj.get("email").isJsonPrimitive()) {
+      if ((jsonObj.get("email") != null && !jsonObj.get("email").isJsonNull()) && !jsonObj.get("email").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("email").toString()));
       }
-      if (!jsonObj.get("createdFromUrlId").isJsonPrimitive()) {
+      if ((jsonObj.get("createdFromUrlId") != null && !jsonObj.get("createdFromUrlId").isJsonNull()) && !jsonObj.get("createdFromUrlId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `createdFromUrlId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("createdFromUrlId").toString()));
       }
-      if (!jsonObj.get("avatarSrc").isJsonPrimitive()) {
+      if ((jsonObj.get("avatarSrc") != null && !jsonObj.get("avatarSrc").isJsonNull()) && !jsonObj.get("avatarSrc").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `avatarSrc` to be a primitive type in the JSON string but got `%s`", jsonObj.get("avatarSrc").toString()));
       }
-      if (!jsonObj.get("displayLabel").isJsonPrimitive()) {
+      if ((jsonObj.get("displayLabel") != null && !jsonObj.get("displayLabel").isJsonNull()) && !jsonObj.get("displayLabel").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `displayLabel` to be a primitive type in the JSON string but got `%s`", jsonObj.get("displayLabel").toString()));
       }
-      if (!jsonObj.get("displayName").isJsonPrimitive()) {
+      if ((jsonObj.get("displayName") != null && !jsonObj.get("displayName").isJsonNull()) && !jsonObj.get("displayName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `displayName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("displayName").toString()));
       }
       // ensure the optional json data is an array if present
@@ -753,7 +754,9 @@ public class APISSOUser {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**questionConfigs** | [**List&lt;QuestionConfig&gt;**](QuestionConfig.md) |  |  |
+|**questionConfigs** | [**List&lt;APIQuestionConfig&gt;**](APIQuestionConfig.md) |  |  |
 
 
 

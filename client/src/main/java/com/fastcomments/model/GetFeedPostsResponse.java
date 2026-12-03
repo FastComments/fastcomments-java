@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.APIFeedPost;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.FeedPost;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetFeedPostsResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetFeedPostsResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class GetFeedPostsResponse {
   public static final String SERIALIZED_NAME_FEED_POSTS = "feedPosts";
   @SerializedName(SERIALIZED_NAME_FEED_POSTS)
   @javax.annotation.Nonnull
-  private List<FeedPost> feedPosts = new ArrayList<>();
+  private List<APIFeedPost> feedPosts = new ArrayList<>();
 
   public GetFeedPostsResponse() {
   }
@@ -86,12 +87,12 @@ public class GetFeedPostsResponse {
   }
 
 
-  public GetFeedPostsResponse feedPosts(@javax.annotation.Nonnull List<FeedPost> feedPosts) {
+  public GetFeedPostsResponse feedPosts(@javax.annotation.Nonnull List<APIFeedPost> feedPosts) {
     this.feedPosts = feedPosts;
     return this;
   }
 
-  public GetFeedPostsResponse addFeedPostsItem(FeedPost feedPostsItem) {
+  public GetFeedPostsResponse addFeedPostsItem(APIFeedPost feedPostsItem) {
     if (this.feedPosts == null) {
       this.feedPosts = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class GetFeedPostsResponse {
    * @return feedPosts
    */
   @javax.annotation.Nonnull
-  public List<FeedPost> getFeedPosts() {
+  public List<APIFeedPost> getFeedPosts() {
     return feedPosts;
   }
 
-  public void setFeedPosts(@javax.annotation.Nonnull List<FeedPost> feedPosts) {
+  public void setFeedPosts(@javax.annotation.Nonnull List<APIFeedPost> feedPosts) {
     this.feedPosts = feedPosts;
   }
 
@@ -237,7 +238,7 @@ public class GetFeedPostsResponse {
         JsonArray jsonArrayfeedPosts = jsonObj.getAsJsonArray("feedPosts");
         // validate the required field `feedPosts` (array)
         for (int i = 0; i < jsonArrayfeedPosts.size(); i++) {
-          FeedPost.validateJsonElement(jsonArrayfeedPosts.get(i));
+          APIFeedPost.validateJsonElement(jsonArrayfeedPosts.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class GetFeedPostsResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.TenantPackage;
+import com.fastcomments.model.APITenantPackage;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetTenantPackageResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetTenantPackageResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -60,7 +61,7 @@ public class GetTenantPackageResponse {
   public static final String SERIALIZED_NAME_TENANT_PACKAGE = "tenantPackage";
   @SerializedName(SERIALIZED_NAME_TENANT_PACKAGE)
   @javax.annotation.Nonnull
-  private TenantPackage tenantPackage;
+  private APITenantPackage tenantPackage;
 
   public GetTenantPackageResponse() {
   }
@@ -84,7 +85,7 @@ public class GetTenantPackageResponse {
   }
 
 
-  public GetTenantPackageResponse tenantPackage(@javax.annotation.Nonnull TenantPackage tenantPackage) {
+  public GetTenantPackageResponse tenantPackage(@javax.annotation.Nonnull APITenantPackage tenantPackage) {
     this.tenantPackage = tenantPackage;
     return this;
   }
@@ -94,11 +95,11 @@ public class GetTenantPackageResponse {
    * @return tenantPackage
    */
   @javax.annotation.Nonnull
-  public TenantPackage getTenantPackage() {
+  public APITenantPackage getTenantPackage() {
     return tenantPackage;
   }
 
-  public void setTenantPackage(@javax.annotation.Nonnull TenantPackage tenantPackage) {
+  public void setTenantPackage(@javax.annotation.Nonnull APITenantPackage tenantPackage) {
     this.tenantPackage = tenantPackage;
   }
 
@@ -221,7 +222,7 @@ public class GetTenantPackageResponse {
       // validate the required field `status`
       APIStatus.validateJsonElement(jsonObj.get("status"));
       // validate the required field `tenantPackage`
-      TenantPackage.validateJsonElement(jsonObj.get("tenantPackage"));
+      APITenantPackage.validateJsonElement(jsonObj.get("tenantPackage"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -253,7 +254,9 @@ public class GetTenantPackageResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

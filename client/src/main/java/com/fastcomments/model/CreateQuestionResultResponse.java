@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.APIQuestionResult;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.QuestionResult;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * CreateQuestionResultResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CreateQuestionResultResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -60,7 +61,7 @@ public class CreateQuestionResultResponse {
   public static final String SERIALIZED_NAME_QUESTION_RESULT = "questionResult";
   @SerializedName(SERIALIZED_NAME_QUESTION_RESULT)
   @javax.annotation.Nonnull
-  private QuestionResult questionResult;
+  private APIQuestionResult questionResult;
 
   public CreateQuestionResultResponse() {
   }
@@ -84,7 +85,7 @@ public class CreateQuestionResultResponse {
   }
 
 
-  public CreateQuestionResultResponse questionResult(@javax.annotation.Nonnull QuestionResult questionResult) {
+  public CreateQuestionResultResponse questionResult(@javax.annotation.Nonnull APIQuestionResult questionResult) {
     this.questionResult = questionResult;
     return this;
   }
@@ -94,11 +95,11 @@ public class CreateQuestionResultResponse {
    * @return questionResult
    */
   @javax.annotation.Nonnull
-  public QuestionResult getQuestionResult() {
+  public APIQuestionResult getQuestionResult() {
     return questionResult;
   }
 
-  public void setQuestionResult(@javax.annotation.Nonnull QuestionResult questionResult) {
+  public void setQuestionResult(@javax.annotation.Nonnull APIQuestionResult questionResult) {
     this.questionResult = questionResult;
   }
 
@@ -221,7 +222,7 @@ public class CreateQuestionResultResponse {
       // validate the required field `status`
       APIStatus.validateJsonElement(jsonObj.get("status"));
       // validate the required field `questionResult`
-      QuestionResult.validateJsonElement(jsonObj.get("questionResult"));
+      APIQuestionResult.validateJsonElement(jsonObj.get("questionResult"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -253,7 +254,9 @@ public class CreateQuestionResultResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

@@ -14,7 +14,7 @@
 package com.fastcomments.model;
 
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.User;
+import com.fastcomments.model.APIUser;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;

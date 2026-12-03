@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.APIQuestionConfig;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.QuestionConfig;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * CreateQuestionConfigResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CreateQuestionConfigResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -60,7 +61,7 @@ public class CreateQuestionConfigResponse {
   public static final String SERIALIZED_NAME_QUESTION_CONFIG = "questionConfig";
   @SerializedName(SERIALIZED_NAME_QUESTION_CONFIG)
   @javax.annotation.Nonnull
-  private QuestionConfig questionConfig;
+  private APIQuestionConfig questionConfig;
 
   public CreateQuestionConfigResponse() {
   }
@@ -84,7 +85,7 @@ public class CreateQuestionConfigResponse {
   }
 
 
-  public CreateQuestionConfigResponse questionConfig(@javax.annotation.Nonnull QuestionConfig questionConfig) {
+  public CreateQuestionConfigResponse questionConfig(@javax.annotation.Nonnull APIQuestionConfig questionConfig) {
     this.questionConfig = questionConfig;
     return this;
   }
@@ -94,11 +95,11 @@ public class CreateQuestionConfigResponse {
    * @return questionConfig
    */
   @javax.annotation.Nonnull
-  public QuestionConfig getQuestionConfig() {
+  public APIQuestionConfig getQuestionConfig() {
     return questionConfig;
   }
 
-  public void setQuestionConfig(@javax.annotation.Nonnull QuestionConfig questionConfig) {
+  public void setQuestionConfig(@javax.annotation.Nonnull APIQuestionConfig questionConfig) {
     this.questionConfig = questionConfig;
   }
 
@@ -221,7 +222,7 @@ public class CreateQuestionConfigResponse {
       // validate the required field `status`
       APIStatus.validateJsonElement(jsonObj.get("status"));
       // validate the required field `questionConfig`
-      QuestionConfig.validateJsonElement(jsonObj.get("questionConfig"));
+      APIQuestionConfig.validateJsonElement(jsonObj.get("questionConfig"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -253,7 +254,9 @@ public class CreateQuestionConfigResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.APIModerator;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.Moderator;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetModeratorsResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetModeratorsResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class GetModeratorsResponse {
   public static final String SERIALIZED_NAME_MODERATORS = "moderators";
   @SerializedName(SERIALIZED_NAME_MODERATORS)
   @javax.annotation.Nonnull
-  private List<Moderator> moderators = new ArrayList<>();
+  private List<APIModerator> moderators = new ArrayList<>();
 
   public GetModeratorsResponse() {
   }
@@ -86,12 +87,12 @@ public class GetModeratorsResponse {
   }
 
 
-  public GetModeratorsResponse moderators(@javax.annotation.Nonnull List<Moderator> moderators) {
+  public GetModeratorsResponse moderators(@javax.annotation.Nonnull List<APIModerator> moderators) {
     this.moderators = moderators;
     return this;
   }
 
-  public GetModeratorsResponse addModeratorsItem(Moderator moderatorsItem) {
+  public GetModeratorsResponse addModeratorsItem(APIModerator moderatorsItem) {
     if (this.moderators == null) {
       this.moderators = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class GetModeratorsResponse {
    * @return moderators
    */
   @javax.annotation.Nonnull
-  public List<Moderator> getModerators() {
+  public List<APIModerator> getModerators() {
     return moderators;
   }
 
-  public void setModerators(@javax.annotation.Nonnull List<Moderator> moderators) {
+  public void setModerators(@javax.annotation.Nonnull List<APIModerator> moderators) {
     this.moderators = moderators;
   }
 
@@ -237,7 +238,7 @@ public class GetModeratorsResponse {
         JsonArray jsonArraymoderators = jsonObj.getAsJsonArray("moderators");
         // validate the required field `moderators` (array)
         for (int i = 0; i < jsonArraymoderators.size(); i++) {
-          Moderator.validateJsonElement(jsonArraymoderators.get(i));
+          APIModerator.validateJsonElement(jsonArraymoderators.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class GetModeratorsResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.User;
+import com.fastcomments.model.APITenantUser;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetTenantUserResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetTenantUserResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -60,7 +61,7 @@ public class GetTenantUserResponse {
   public static final String SERIALIZED_NAME_TENANT_USER = "tenantUser";
   @SerializedName(SERIALIZED_NAME_TENANT_USER)
   @javax.annotation.Nonnull
-  private User tenantUser;
+  private APITenantUser tenantUser;
 
   public GetTenantUserResponse() {
   }
@@ -84,7 +85,7 @@ public class GetTenantUserResponse {
   }
 
 
-  public GetTenantUserResponse tenantUser(@javax.annotation.Nonnull User tenantUser) {
+  public GetTenantUserResponse tenantUser(@javax.annotation.Nonnull APITenantUser tenantUser) {
     this.tenantUser = tenantUser;
     return this;
   }
@@ -94,11 +95,11 @@ public class GetTenantUserResponse {
    * @return tenantUser
    */
   @javax.annotation.Nonnull
-  public User getTenantUser() {
+  public APITenantUser getTenantUser() {
     return tenantUser;
   }
 
-  public void setTenantUser(@javax.annotation.Nonnull User tenantUser) {
+  public void setTenantUser(@javax.annotation.Nonnull APITenantUser tenantUser) {
     this.tenantUser = tenantUser;
   }
 
@@ -221,7 +222,7 @@ public class GetTenantUserResponse {
       // validate the required field `status`
       APIStatus.validateJsonElement(jsonObj.get("status"));
       // validate the required field `tenantUser`
-      User.validateJsonElement(jsonObj.get("tenantUser"));
+      APITenantUser.validateJsonElement(jsonObj.get("tenantUser"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -253,7 +254,9 @@ public class GetTenantUserResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

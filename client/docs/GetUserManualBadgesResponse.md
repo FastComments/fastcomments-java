@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**badges** | [**List&lt;UserBadge&gt;**](UserBadge.md) |  |  |
+|**badges** | [**List&lt;ModerationUserBadge&gt;**](ModerationUserBadge.md) |  |  |
 |**status** | **APIStatus** |  |  |
 
 

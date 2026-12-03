@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**tenantPackage** | [**TenantPackage**](TenantPackage.md) |  |  |
+|**tenantPackage** | [**APITenantPackage**](APITenantPackage.md) |  |  |
 
 
 

@@ -14,8 +14,8 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.APIPendingWebhookEvent;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.PendingCommentToSyncOutbound;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetPendingWebhookEventsResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetPendingWebhookEventsResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class GetPendingWebhookEventsResponse {
   public static final String SERIALIZED_NAME_PENDING_WEBHOOK_EVENTS = "pendingWebhookEvents";
   @SerializedName(SERIALIZED_NAME_PENDING_WEBHOOK_EVENTS)
   @javax.annotation.Nonnull
-  private List<PendingCommentToSyncOutbound> pendingWebhookEvents = new ArrayList<>();
+  private List<APIPendingWebhookEvent> pendingWebhookEvents = new ArrayList<>();
 
   public GetPendingWebhookEventsResponse() {
   }
@@ -86,12 +87,12 @@ public class GetPendingWebhookEventsResponse {
   }
 
 
-  public GetPendingWebhookEventsResponse pendingWebhookEvents(@javax.annotation.Nonnull List<PendingCommentToSyncOutbound> pendingWebhookEvents) {
+  public GetPendingWebhookEventsResponse pendingWebhookEvents(@javax.annotation.Nonnull List<APIPendingWebhookEvent> pendingWebhookEvents) {
     this.pendingWebhookEvents = pendingWebhookEvents;
     return this;
   }
 
-  public GetPendingWebhookEventsResponse addPendingWebhookEventsItem(PendingCommentToSyncOutbound pendingWebhookEventsItem) {
+  public GetPendingWebhookEventsResponse addPendingWebhookEventsItem(APIPendingWebhookEvent pendingWebhookEventsItem) {
     if (this.pendingWebhookEvents == null) {
       this.pendingWebhookEvents = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class GetPendingWebhookEventsResponse {
    * @return pendingWebhookEvents
    */
   @javax.annotation.Nonnull
-  public List<PendingCommentToSyncOutbound> getPendingWebhookEvents() {
+  public List<APIPendingWebhookEvent> getPendingWebhookEvents() {
     return pendingWebhookEvents;
   }
 
-  public void setPendingWebhookEvents(@javax.annotation.Nonnull List<PendingCommentToSyncOutbound> pendingWebhookEvents) {
+  public void setPendingWebhookEvents(@javax.annotation.Nonnull List<APIPendingWebhookEvent> pendingWebhookEvents) {
     this.pendingWebhookEvents = pendingWebhookEvents;
   }
 
@@ -237,7 +238,7 @@ public class GetPendingWebhookEventsResponse {
         JsonArray jsonArraypendingWebhookEvents = jsonObj.getAsJsonArray("pendingWebhookEvents");
         // validate the required field `pendingWebhookEvents` (array)
         for (int i = 0; i < jsonArraypendingWebhookEvents.size(); i++) {
-          PendingCommentToSyncOutbound.validateJsonElement(jsonArraypendingWebhookEvents.get(i));
+          APIPendingWebhookEvent.validateJsonElement(jsonArraypendingWebhookEvents.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class GetPendingWebhookEventsResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

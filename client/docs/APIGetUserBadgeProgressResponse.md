@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**status** | **APIStatus** |  |  |
-|**userBadgeProgress** | [**UserBadgeProgress**](UserBadgeProgress.md) |  |  |
+|**userBadgeProgress** | [**APIUserBadgeProgress**](APIUserBadgeProgress.md) |  |  |
 
 
 

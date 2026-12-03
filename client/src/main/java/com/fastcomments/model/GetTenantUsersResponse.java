@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.User;
+import com.fastcomments.model.APITenantUser;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetTenantUsersResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetTenantUsersResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class GetTenantUsersResponse {
   public static final String SERIALIZED_NAME_TENANT_USERS = "tenantUsers";
   @SerializedName(SERIALIZED_NAME_TENANT_USERS)
   @javax.annotation.Nonnull
-  private List<User> tenantUsers = new ArrayList<>();
+  private List<APITenantUser> tenantUsers = new ArrayList<>();
 
   public GetTenantUsersResponse() {
   }
@@ -86,12 +87,12 @@ public class GetTenantUsersResponse {
   }
 
 
-  public GetTenantUsersResponse tenantUsers(@javax.annotation.Nonnull List<User> tenantUsers) {
+  public GetTenantUsersResponse tenantUsers(@javax.annotation.Nonnull List<APITenantUser> tenantUsers) {
     this.tenantUsers = tenantUsers;
     return this;
   }
 
-  public GetTenantUsersResponse addTenantUsersItem(User tenantUsersItem) {
+  public GetTenantUsersResponse addTenantUsersItem(APITenantUser tenantUsersItem) {
     if (this.tenantUsers == null) {
       this.tenantUsers = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class GetTenantUsersResponse {
    * @return tenantUsers
    */
   @javax.annotation.Nonnull
-  public List<User> getTenantUsers() {
+  public List<APITenantUser> getTenantUsers() {
     return tenantUsers;
   }
 
-  public void setTenantUsers(@javax.annotation.Nonnull List<User> tenantUsers) {
+  public void setTenantUsers(@javax.annotation.Nonnull List<APITenantUser> tenantUsers) {
     this.tenantUsers = tenantUsers;
   }
 
@@ -237,7 +238,7 @@ public class GetTenantUsersResponse {
         JsonArray jsonArraytenantUsers = jsonObj.getAsJsonArray("tenantUsers");
         // validate the required field `tenantUsers` (array)
         for (int i = 0; i < jsonArraytenantUsers.size(); i++) {
-          User.validateJsonElement(jsonArraytenantUsers.get(i));
+          APITenantUser.validateJsonElement(jsonArraytenantUsers.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class GetTenantUsersResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

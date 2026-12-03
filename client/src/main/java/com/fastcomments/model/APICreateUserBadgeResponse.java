@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.UserBadge;
+import com.fastcomments.model.APIUserBadge;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * APICreateUserBadgeResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class APICreateUserBadgeResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class APICreateUserBadgeResponse {
   public static final String SERIALIZED_NAME_USER_BADGE = "userBadge";
   @SerializedName(SERIALIZED_NAME_USER_BADGE)
   @javax.annotation.Nonnull
-  private UserBadge userBadge;
+  private APIUserBadge userBadge;
 
   public static final String SERIALIZED_NAME_NOTES = "notes";
   @SerializedName(SERIALIZED_NAME_NOTES)
@@ -91,7 +92,7 @@ public class APICreateUserBadgeResponse {
   }
 
 
-  public APICreateUserBadgeResponse userBadge(@javax.annotation.Nonnull UserBadge userBadge) {
+  public APICreateUserBadgeResponse userBadge(@javax.annotation.Nonnull APIUserBadge userBadge) {
     this.userBadge = userBadge;
     return this;
   }
@@ -101,11 +102,11 @@ public class APICreateUserBadgeResponse {
    * @return userBadge
    */
   @javax.annotation.Nonnull
-  public UserBadge getUserBadge() {
+  public APIUserBadge getUserBadge() {
     return userBadge;
   }
 
-  public void setUserBadge(@javax.annotation.Nonnull UserBadge userBadge) {
+  public void setUserBadge(@javax.annotation.Nonnull APIUserBadge userBadge) {
     this.userBadge = userBadge;
   }
 
@@ -257,7 +258,7 @@ public class APICreateUserBadgeResponse {
       // validate the required field `status`
       APIStatus.validateJsonElement(jsonObj.get("status"));
       // validate the required field `userBadge`
-      UserBadge.validateJsonElement(jsonObj.get("userBadge"));
+      APIUserBadge.validateJsonElement(jsonObj.get("userBadge"));
       // ensure the optional json data is an array if present
       if (jsonObj.get("notes") != null && !jsonObj.get("notes").isJsonNull() && !jsonObj.get("notes").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `notes` to be an array in the JSON string but got `%s`", jsonObj.get("notes").toString()));
@@ -293,7 +294,9 @@ public class APICreateUserBadgeResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

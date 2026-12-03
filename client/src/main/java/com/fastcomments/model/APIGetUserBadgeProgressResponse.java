@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.UserBadgeProgress;
+import com.fastcomments.model.APIUserBadgeProgress;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -31,6 +31,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -50,7 +51,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * APIGetUserBadgeProgressResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class APIGetUserBadgeProgressResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -60,7 +61,7 @@ public class APIGetUserBadgeProgressResponse {
   public static final String SERIALIZED_NAME_USER_BADGE_PROGRESS = "userBadgeProgress";
   @SerializedName(SERIALIZED_NAME_USER_BADGE_PROGRESS)
   @javax.annotation.Nonnull
-  private UserBadgeProgress userBadgeProgress;
+  private APIUserBadgeProgress userBadgeProgress;
 
   public APIGetUserBadgeProgressResponse() {
   }
@@ -84,7 +85,7 @@ public class APIGetUserBadgeProgressResponse {
   }
 
 
-  public APIGetUserBadgeProgressResponse userBadgeProgress(@javax.annotation.Nonnull UserBadgeProgress userBadgeProgress) {
+  public APIGetUserBadgeProgressResponse userBadgeProgress(@javax.annotation.Nonnull APIUserBadgeProgress userBadgeProgress) {
     this.userBadgeProgress = userBadgeProgress;
     return this;
   }
@@ -94,11 +95,11 @@ public class APIGetUserBadgeProgressResponse {
    * @return userBadgeProgress
    */
   @javax.annotation.Nonnull
-  public UserBadgeProgress getUserBadgeProgress() {
+  public APIUserBadgeProgress getUserBadgeProgress() {
     return userBadgeProgress;
   }
 
-  public void setUserBadgeProgress(@javax.annotation.Nonnull UserBadgeProgress userBadgeProgress) {
+  public void setUserBadgeProgress(@javax.annotation.Nonnull APIUserBadgeProgress userBadgeProgress) {
     this.userBadgeProgress = userBadgeProgress;
   }
 
@@ -221,7 +222,7 @@ public class APIGetUserBadgeProgressResponse {
       // validate the required field `status`
       APIStatus.validateJsonElement(jsonObj.get("status"));
       // validate the required field `userBadgeProgress`
-      UserBadgeProgress.validateJsonElement(jsonObj.get("userBadgeProgress"));
+      APIUserBadgeProgress.validateJsonElement(jsonObj.get("userBadgeProgress"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -253,7 +254,9 @@ public class APIGetUserBadgeProgressResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

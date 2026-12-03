@@ -15,7 +15,7 @@ package com.fastcomments.model;
 
 import java.util.Objects;
 import com.fastcomments.model.APIStatus;
-import com.fastcomments.model.TenantPackage;
+import com.fastcomments.model.APITenantPackage;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -33,6 +33,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -52,7 +53,7 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetTenantPackagesResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetTenantPackagesResponse {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
@@ -62,7 +63,7 @@ public class GetTenantPackagesResponse {
   public static final String SERIALIZED_NAME_TENANT_PACKAGES = "tenantPackages";
   @SerializedName(SERIALIZED_NAME_TENANT_PACKAGES)
   @javax.annotation.Nonnull
-  private List<TenantPackage> tenantPackages = new ArrayList<>();
+  private List<APITenantPackage> tenantPackages = new ArrayList<>();
 
   public GetTenantPackagesResponse() {
   }
@@ -86,12 +87,12 @@ public class GetTenantPackagesResponse {
   }
 
 
-  public GetTenantPackagesResponse tenantPackages(@javax.annotation.Nonnull List<TenantPackage> tenantPackages) {
+  public GetTenantPackagesResponse tenantPackages(@javax.annotation.Nonnull List<APITenantPackage> tenantPackages) {
     this.tenantPackages = tenantPackages;
     return this;
   }
 
-  public GetTenantPackagesResponse addTenantPackagesItem(TenantPackage tenantPackagesItem) {
+  public GetTenantPackagesResponse addTenantPackagesItem(APITenantPackage tenantPackagesItem) {
     if (this.tenantPackages == null) {
       this.tenantPackages = new ArrayList<>();
     }
@@ -104,11 +105,11 @@ public class GetTenantPackagesResponse {
    * @return tenantPackages
    */
   @javax.annotation.Nonnull
-  public List<TenantPackage> getTenantPackages() {
+  public List<APITenantPackage> getTenantPackages() {
     return tenantPackages;
   }
 
-  public void setTenantPackages(@javax.annotation.Nonnull List<TenantPackage> tenantPackages) {
+  public void setTenantPackages(@javax.annotation.Nonnull List<APITenantPackage> tenantPackages) {
     this.tenantPackages = tenantPackages;
   }
 
@@ -237,7 +238,7 @@ public class GetTenantPackagesResponse {
         JsonArray jsonArraytenantPackages = jsonObj.getAsJsonArray("tenantPackages");
         // validate the required field `tenantPackages` (array)
         for (int i = 0; i < jsonArraytenantPackages.size(); i++) {
-          TenantPackage.validateJsonElement(jsonArraytenantPackages.get(i));
+          APITenantPackage.validateJsonElement(jsonArraytenantPackages.get(i));
         }
       }
   }
@@ -271,7 +272,9 @@ public class GetTenantPackagesResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());

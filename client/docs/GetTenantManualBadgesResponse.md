@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**badges** | [**List&lt;TenantBadge&gt;**](TenantBadge.md) |  |  |
+|**badges** | [**List&lt;ModerationTenantBadge&gt;**](ModerationTenantBadge.md) |  |  |
 |**status** | **APIStatus** |  |  |
 
 

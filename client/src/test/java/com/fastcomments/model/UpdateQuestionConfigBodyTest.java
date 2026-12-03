@@ -13,8 +13,8 @@
 
 package com.fastcomments.model;
 
+import com.fastcomments.model.CreateQuestionConfigBodyCustomOptionsInner;
 import com.fastcomments.model.QuestionCondition;
-import com.fastcomments.model.QuestionConfigCustomOptionsInner;
 import com.fastcomments.model.SubQuestionCondition;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;

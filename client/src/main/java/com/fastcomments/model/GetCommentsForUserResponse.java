@@ -14,6 +14,9 @@
 package com.fastcomments.model;
 
 import java.util.Objects;
+import com.fastcomments.model.CustomConfigParameters;
+import com.fastcomments.model.PublicCommentWithPage;
+import com.fastcomments.model.UserSessionInfo;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -23,7 +26,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -32,6 +34,7 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapterFactory;
 import com.google.gson.reflect.TypeToken;
@@ -51,8 +54,78 @@ import com.fastcomments.invoker.JSON;
 /**
  * GetCommentsForUserResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.23.0-SNAPSHOT")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class GetCommentsForUserResponse {
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  @javax.annotation.Nonnull
+  private String status;
+
+  public static final String SERIALIZED_NAME_CODE = "code";
+  @SerializedName(SERIALIZED_NAME_CODE)
+  @javax.annotation.Nullable
+  private String code;
+
+  public static final String SERIALIZED_NAME_REASON = "reason";
+  @SerializedName(SERIALIZED_NAME_REASON)
+  @javax.annotation.Nullable
+  private String reason;
+
+  public static final String SERIALIZED_NAME_COMMENTS = "comments";
+  @SerializedName(SERIALIZED_NAME_COMMENTS)
+  @javax.annotation.Nonnull
+  private List<PublicCommentWithPage> comments = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_USER = "user";
+  @SerializedName(SERIALIZED_NAME_USER)
+  @javax.annotation.Nullable
+  private UserSessionInfo user;
+
+  public static final String SERIALIZED_NAME_INCLUDES_PAST_PAGES = "includesPastPages";
+  @SerializedName(SERIALIZED_NAME_INCLUDES_PAST_PAGES)
+  @javax.annotation.Nullable
+  private Boolean includesPastPages;
+
+  public static final String SERIALIZED_NAME_IS_DEMO = "isDemo";
+  @SerializedName(SERIALIZED_NAME_IS_DEMO)
+  @javax.annotation.Nullable
+  private Boolean isDemo;
+
+  public static final String SERIALIZED_NAME_CUSTOM_CONFIG = "customConfig";
+  @SerializedName(SERIALIZED_NAME_CUSTOM_CONFIG)
+  @javax.annotation.Nullable
+  private CustomConfigParameters customConfig;
+
+  public static final String SERIALIZED_NAME_COMMENT_COUNT = "commentCount";
+  @SerializedName(SERIALIZED_NAME_COMMENT_COUNT)
+  @javax.annotation.Nullable
+  private Integer commentCount;
+
+  public static final String SERIALIZED_NAME_IS_WHITE_LABELED = "isWhiteLabeled";
+  @SerializedName(SERIALIZED_NAME_IS_WHITE_LABELED)
+  @javax.annotation.Nullable
+  private Boolean isWhiteLabeled;
+
+  public static final String SERIALIZED_NAME_IS_SITE_ADMIN = "isSiteAdmin";
+  @SerializedName(SERIALIZED_NAME_IS_SITE_ADMIN)
+  @javax.annotation.Nullable
+  private Boolean isSiteAdmin;
+
+  public static final String SERIALIZED_NAME_IS_PROD = "isProd";
+  @SerializedName(SERIALIZED_NAME_IS_PROD)
+  @javax.annotation.Nullable
+  private Boolean isProd;
+
+  public static final String SERIALIZED_NAME_IS_CRAWLER = "isCrawler";
+  @SerializedName(SERIALIZED_NAME_IS_CRAWLER)
+  @javax.annotation.Nullable
+  private Boolean isCrawler;
+
+  public static final String SERIALIZED_NAME_HAS_MORE = "hasMore";
+  @SerializedName(SERIALIZED_NAME_HAS_MORE)
+  @javax.annotation.Nullable
+  private Boolean hasMore;
+
   public static final String SERIALIZED_NAME_MODERATING_TENANT_IDS = "moderatingTenantIds";
   @SerializedName(SERIALIZED_NAME_MODERATING_TENANT_IDS)
   @javax.annotation.Nullable
@@ -60,6 +133,280 @@ public class GetCommentsForUserResponse {
 
   public GetCommentsForUserResponse() {
   }
+
+  public GetCommentsForUserResponse status(@javax.annotation.Nonnull String status) {
+    this.status = status;
+    return this;
+  }
+
+  /**
+   * Get status
+   * @return status
+   */
+  @javax.annotation.Nonnull
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(@javax.annotation.Nonnull String status) {
+    this.status = status;
+  }
+
+
+  public GetCommentsForUserResponse code(@javax.annotation.Nullable String code) {
+    this.code = code;
+    return this;
+  }
+
+  /**
+   * Get code
+   * @return code
+   */
+  @javax.annotation.Nullable
+  public String getCode() {
+    return code;
+  }
+
+  public void setCode(@javax.annotation.Nullable String code) {
+    this.code = code;
+  }
+
+
+  public GetCommentsForUserResponse reason(@javax.annotation.Nullable String reason) {
+    this.reason = reason;
+    return this;
+  }
+
+  /**
+   * Get reason
+   * @return reason
+   */
+  @javax.annotation.Nullable
+  public String getReason() {
+    return reason;
+  }
+
+  public void setReason(@javax.annotation.Nullable String reason) {
+    this.reason = reason;
+  }
+
+
+  public GetCommentsForUserResponse comments(@javax.annotation.Nonnull List<PublicCommentWithPage> comments) {
+    this.comments = comments;
+    return this;
+  }
+
+  public GetCommentsForUserResponse addCommentsItem(PublicCommentWithPage commentsItem) {
+    if (this.comments == null) {
+      this.comments = new ArrayList<>();
+    }
+    this.comments.add(commentsItem);
+    return this;
+  }
+
+  /**
+   * Get comments
+   * @return comments
+   */
+  @javax.annotation.Nonnull
+  public List<PublicCommentWithPage> getComments() {
+    return comments;
+  }
+
+  public void setComments(@javax.annotation.Nonnull List<PublicCommentWithPage> comments) {
+    this.comments = comments;
+  }
+
+
+  public GetCommentsForUserResponse user(@javax.annotation.Nullable UserSessionInfo user) {
+    this.user = user;
+    return this;
+  }
+
+  /**
+   * Get user
+   * @return user
+   */
+  @javax.annotation.Nullable
+  public UserSessionInfo getUser() {
+    return user;
+  }
+
+  public void setUser(@javax.annotation.Nullable UserSessionInfo user) {
+    this.user = user;
+  }
+
+
+  public GetCommentsForUserResponse includesPastPages(@javax.annotation.Nullable Boolean includesPastPages) {
+    this.includesPastPages = includesPastPages;
+    return this;
+  }
+
+  /**
+   * Get includesPastPages
+   * @return includesPastPages
+   */
+  @javax.annotation.Nullable
+  public Boolean getIncludesPastPages() {
+    return includesPastPages;
+  }
+
+  public void setIncludesPastPages(@javax.annotation.Nullable Boolean includesPastPages) {
+    this.includesPastPages = includesPastPages;
+  }
+
+
+  public GetCommentsForUserResponse isDemo(@javax.annotation.Nullable Boolean isDemo) {
+    this.isDemo = isDemo;
+    return this;
+  }
+
+  /**
+   * Get isDemo
+   * @return isDemo
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsDemo() {
+    return isDemo;
+  }
+
+  public void setIsDemo(@javax.annotation.Nullable Boolean isDemo) {
+    this.isDemo = isDemo;
+  }
+
+
+  public GetCommentsForUserResponse customConfig(@javax.annotation.Nullable CustomConfigParameters customConfig) {
+    this.customConfig = customConfig;
+    return this;
+  }
+
+  /**
+   * Get customConfig
+   * @return customConfig
+   */
+  @javax.annotation.Nullable
+  public CustomConfigParameters getCustomConfig() {
+    return customConfig;
+  }
+
+  public void setCustomConfig(@javax.annotation.Nullable CustomConfigParameters customConfig) {
+    this.customConfig = customConfig;
+  }
+
+
+  public GetCommentsForUserResponse commentCount(@javax.annotation.Nullable Integer commentCount) {
+    this.commentCount = commentCount;
+    return this;
+  }
+
+  /**
+   * Get commentCount
+   * @return commentCount
+   */
+  @javax.annotation.Nullable
+  public Integer getCommentCount() {
+    return commentCount;
+  }
+
+  public void setCommentCount(@javax.annotation.Nullable Integer commentCount) {
+    this.commentCount = commentCount;
+  }
+
+
+  public GetCommentsForUserResponse isWhiteLabeled(@javax.annotation.Nullable Boolean isWhiteLabeled) {
+    this.isWhiteLabeled = isWhiteLabeled;
+    return this;
+  }
+
+  /**
+   * Get isWhiteLabeled
+   * @return isWhiteLabeled
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsWhiteLabeled() {
+    return isWhiteLabeled;
+  }
+
+  public void setIsWhiteLabeled(@javax.annotation.Nullable Boolean isWhiteLabeled) {
+    this.isWhiteLabeled = isWhiteLabeled;
+  }
+
+
+  public GetCommentsForUserResponse isSiteAdmin(@javax.annotation.Nullable Boolean isSiteAdmin) {
+    this.isSiteAdmin = isSiteAdmin;
+    return this;
+  }
+
+  /**
+   * Get isSiteAdmin
+   * @return isSiteAdmin
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsSiteAdmin() {
+    return isSiteAdmin;
+  }
+
+  public void setIsSiteAdmin(@javax.annotation.Nullable Boolean isSiteAdmin) {
+    this.isSiteAdmin = isSiteAdmin;
+  }
+
+
+  public GetCommentsForUserResponse isProd(@javax.annotation.Nullable Boolean isProd) {
+    this.isProd = isProd;
+    return this;
+  }
+
+  /**
+   * Get isProd
+   * @return isProd
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsProd() {
+    return isProd;
+  }
+
+  public void setIsProd(@javax.annotation.Nullable Boolean isProd) {
+    this.isProd = isProd;
+  }
+
+
+  public GetCommentsForUserResponse isCrawler(@javax.annotation.Nullable Boolean isCrawler) {
+    this.isCrawler = isCrawler;
+    return this;
+  }
+
+  /**
+   * Get isCrawler
+   * @return isCrawler
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsCrawler() {
+    return isCrawler;
+  }
+
+  public void setIsCrawler(@javax.annotation.Nullable Boolean isCrawler) {
+    this.isCrawler = isCrawler;
+  }
+
+
+  public GetCommentsForUserResponse hasMore(@javax.annotation.Nullable Boolean hasMore) {
+    this.hasMore = hasMore;
+    return this;
+  }
+
+  /**
+   * Get hasMore
+   * @return hasMore
+   */
+  @javax.annotation.Nullable
+  public Boolean getHasMore() {
+    return hasMore;
+  }
+
+  public void setHasMore(@javax.annotation.Nullable Boolean hasMore) {
+    this.hasMore = hasMore;
+  }
+
 
   public GetCommentsForUserResponse moderatingTenantIds(@javax.annotation.Nullable List<String> moderatingTenantIds) {
     this.moderatingTenantIds = moderatingTenantIds;
@@ -142,19 +489,47 @@ public class GetCommentsForUserResponse {
       return false;
     }
     GetCommentsForUserResponse getCommentsForUserResponse = (GetCommentsForUserResponse) o;
-    return Objects.equals(this.moderatingTenantIds, getCommentsForUserResponse.moderatingTenantIds)&&
+    return Objects.equals(this.status, getCommentsForUserResponse.status) &&
+        Objects.equals(this.code, getCommentsForUserResponse.code) &&
+        Objects.equals(this.reason, getCommentsForUserResponse.reason) &&
+        Objects.equals(this.comments, getCommentsForUserResponse.comments) &&
+        Objects.equals(this.user, getCommentsForUserResponse.user) &&
+        Objects.equals(this.includesPastPages, getCommentsForUserResponse.includesPastPages) &&
+        Objects.equals(this.isDemo, getCommentsForUserResponse.isDemo) &&
+        Objects.equals(this.customConfig, getCommentsForUserResponse.customConfig) &&
+        Objects.equals(this.commentCount, getCommentsForUserResponse.commentCount) &&
+        Objects.equals(this.isWhiteLabeled, getCommentsForUserResponse.isWhiteLabeled) &&
+        Objects.equals(this.isSiteAdmin, getCommentsForUserResponse.isSiteAdmin) &&
+        Objects.equals(this.isProd, getCommentsForUserResponse.isProd) &&
+        Objects.equals(this.isCrawler, getCommentsForUserResponse.isCrawler) &&
+        Objects.equals(this.hasMore, getCommentsForUserResponse.hasMore) &&
+        Objects.equals(this.moderatingTenantIds, getCommentsForUserResponse.moderatingTenantIds)&&
         Objects.equals(this.additionalProperties, getCommentsForUserResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(moderatingTenantIds, additionalProperties);
+    return Objects.hash(status, code, reason, comments, user, includesPastPages, isDemo, customConfig, commentCount, isWhiteLabeled, isSiteAdmin, isProd, isCrawler, hasMore, moderatingTenantIds, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetCommentsForUserResponse {\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    code: ").append(toIndentedString(code)).append("\n");
+    sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    comments: ").append(toIndentedString(comments)).append("\n");
+    sb.append("    user: ").append(toIndentedString(user)).append("\n");
+    sb.append("    includesPastPages: ").append(toIndentedString(includesPastPages)).append("\n");
+    sb.append("    isDemo: ").append(toIndentedString(isDemo)).append("\n");
+    sb.append("    customConfig: ").append(toIndentedString(customConfig)).append("\n");
+    sb.append("    commentCount: ").append(toIndentedString(commentCount)).append("\n");
+    sb.append("    isWhiteLabeled: ").append(toIndentedString(isWhiteLabeled)).append("\n");
+    sb.append("    isSiteAdmin: ").append(toIndentedString(isSiteAdmin)).append("\n");
+    sb.append("    isProd: ").append(toIndentedString(isProd)).append("\n");
+    sb.append("    isCrawler: ").append(toIndentedString(isCrawler)).append("\n");
+    sb.append("    hasMore: ").append(toIndentedString(hasMore)).append("\n");
     sb.append("    moderatingTenantIds: ").append(toIndentedString(moderatingTenantIds)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -175,10 +550,10 @@ public class GetCommentsForUserResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("moderatingTenantIds"));
+    openapiFields = new HashSet<String>(Arrays.asList("status", "code", "reason", "comments", "user", "includesPastPages", "isDemo", "customConfig", "commentCount", "isWhiteLabeled", "isSiteAdmin", "isProd", "isCrawler", "hasMore", "moderatingTenantIds"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("status", "comments"));
   }
 
   /**
@@ -193,7 +568,41 @@ public class GetCommentsForUserResponse {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in GetCommentsForUserResponse is not found in the empty JSON string", GetCommentsForUserResponse.openapiRequiredFields.toString()));
         }
       }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : GetCommentsForUserResponse.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        }
+      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (!jsonObj.get("status").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      }
+      if ((jsonObj.get("code") != null && !jsonObj.get("code").isJsonNull()) && !jsonObj.get("code").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("code").toString()));
+      }
+      if ((jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) && !jsonObj.get("reason").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
+      }
+      if (jsonObj.get("comments") != null) {
+        if (!jsonObj.get("comments").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `comments` to be an array in the JSON string but got `%s`", jsonObj.get("comments").toString()));
+        }
+        JsonArray jsonArraycomments = jsonObj.getAsJsonArray("comments");
+        // validate the required field `comments` (array)
+        for (int i = 0; i < jsonArraycomments.size(); i++) {
+          PublicCommentWithPage.validateJsonElement(jsonArraycomments.get(i));
+        }
+      }
+      // validate the optional field `user`
+      if (jsonObj.get("user") != null && !jsonObj.get("user").isJsonNull()) {
+        UserSessionInfo.validateJsonElement(jsonObj.get("user"));
+      }
+      // validate the optional field `customConfig`
+      if (jsonObj.get("customConfig") != null && !jsonObj.get("customConfig").isJsonNull()) {
+        CustomConfigParameters.validateJsonElement(jsonObj.get("customConfig"));
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("moderatingTenantIds") != null && !jsonObj.get("moderatingTenantIds").isJsonNull() && !jsonObj.get("moderatingTenantIds").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `moderatingTenantIds` to be an array in the JSON string but got `%s`", jsonObj.get("moderatingTenantIds").toString()));
@@ -229,7 +638,9 @@ public class GetCommentsForUserResponse {
                    obj.addProperty(entry.getKey(), (Character) entry.getValue());
                  else {
                    JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
+                   if (jsonElement.isJsonNull()) {
+                     obj.add(entry.getKey(), JsonNull.INSTANCE);
+                   } else if (jsonElement.isJsonArray()) {
                      obj.add(entry.getKey(), jsonElement.getAsJsonArray());
                    } else {
                      obj.add(entry.getKey(), jsonElement.getAsJsonObject());
