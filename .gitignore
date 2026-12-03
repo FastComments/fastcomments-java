@@ -23,4 +23,4 @@ gradle-app.setting
 .settings/
 
 .idea
-openapi-generator-cli.jar
+openapi-generator-cli*.jar

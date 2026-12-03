@@ -4,8 +4,9 @@ set -e
 # FastComments openapi-generator build. Produces Gradle 9 / modern build.gradle
 # (java{} block, mainClass, spotless 8.4, junit-platform-launcher) natively, so
 # no post-generation patching is needed. Just a jar; downloaded on demand.
-JAR_URL="https://github.com/winrid/openapi-generator/releases/download/fastcomments-build-20260630/openapi-generator-cli.jar"
-JAR_FILE="./openapi-generator-cli.jar"
+JAR_BUILD="fastcomments-build-20260630"
+JAR_URL="https://github.com/winrid/openapi-generator/releases/download/$JAR_BUILD/openapi-generator-cli.jar"
+JAR_FILE="./openapi-generator-cli-$JAR_BUILD.jar"
 
 [ -f "$JAR_FILE" ] || wget -q "$JAR_URL" -O "$JAR_FILE"
 
